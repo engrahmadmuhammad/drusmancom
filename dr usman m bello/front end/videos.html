@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Gallery | Dr. Usman Muhammad Bello</title>
+  <meta name="description" content="Professional medical portfolio for Dr. Usman Muhammad Bello — Consultant Laparoscopic Surgeon. Watch surgical videos and view pricing in Nigerian Naira." />
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            deepBlue: {
+              900: '#071a2b',
+              800: '#0b2741',
+              700: '#123858',
+            },
+            tealAccent: {
+              500: '#14b8a6',
+              600: '#0d9488',
+            }
+          },
+          boxShadow: {
+            soft: '0 10px 30px rgba(7, 26, 43, 0.12)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    section { scroll-margin-top: 90px; }
+  </style>
+</head>
+
+<body class="bg-white text-slate-800">
+  <!-- Top bar / header -->
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html#home" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-deepBlue-800 to-tealAccent-500 flex items-center justify-center text-white font-semibold">UM</div>
+          <div class="leading-tight">
+            <div class="font-semibold text-slate-900">Dr. Usman M. Bello</div>
+            <div class="text-xs text-slate-600">Consultant General Surgeon. Lecturer Dept of Surgery Bayero University kano. </div>
+          </div>
+        </a>
+
+        <!-- Desktop nav -->
+        <nav class="hidden md:flex items-center gap-1">
+          <a class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-deepBlue-900 hover:bg-slate-50" href="index.html#home">Home</a>
+          <a class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-deepBlue-900 hover:bg-slate-50" href="index.html#about">About</a>
+          <a class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-deepBlue-900 hover:bg-slate-50" href="index.html#procedures">General Surgery Procedures</a>
+          <a class="px-3 py-2 rounded-lg text-sm font-medium text-deepBlue-900 bg-slate-50 hover:bg-slate-50" href="videos.html" aria-current="page">Video Gallery</a>
+          <a class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-deepBlue-900 hover:bg-slate-50" href="index.html#contact">Contact</a>
+          <a class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-deepBlue-900 hover:bg-slate-50" href="./admin.html">Admin</a>
+        </nav>
+
+        <!-- Mobile nav button -->
+        <button id="menuBtn" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 hover:bg-slate-50" aria-label="Open menu" aria-expanded="false">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile nav panel -->
+    <div id="menuPanel" class="hidden md:hidden border-t border-slate-200 bg-white">
+      <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 grid gap-2">
+        <a class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-deepBlue-900 hover:bg-slate-50" href="index.html#home">Home</a>
+        <a class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-deepBlue-900 hover:bg-slate-50" href="index.html#about">About</a>
+        <a class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-deepBlue-900 hover:bg-slate-50" href="index.html#procedures">Laparoscopic Procedures</a>
+        <a class="px-3 py-2 rounded-lg text-sm font-medium text-deepBlue-900 bg-slate-50 hover:bg-slate-50" href="videos.html" aria-current="page">Video Gallery</a>
+        <a class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-deepBlue-900 hover:bg-slate-50" href="index.html#contact">Contact</a>
+        <a class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-deepBlue-900 hover:bg-slate-50" href="./admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- WhatsApp floating button (fixed bottom-right) -->
+  <div class="fixed right-4 bottom-5 group" aria-hidden="true" style="z-index: 99999;">
+    <a
+      id="whatsappBtn"
+      href="https://wa.me/08036893332"
+      target="_blank"
+      rel="noopener"
+      class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-tealAccent-500 text-white shadow-[0_12px_30px_rgba(20,184,166,0.35)] hover:bg-tealAccent-600 focus:outline-none focus:ring-2 focus:ring-tealAccent-500 focus:ring-offset-2 will-change-transform transition-opacity border border-white/10"
+      aria-label="Chat on WhatsApp"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M20.52 3.48A11.94 11.94 0 0 0 12 0C5.37 0 .01 5.36.01 11.99c0 2.11.55 4.15 1.61 5.96L0 24l6.25-1.62c1.74.95 3.8 1.62 5.75 1.62 6.63 0 11.99-5.36 11.99-11.99 0-3.18-1.24-6.18-3.47-8.51ZM12 22c-1.76 0-3.48-.48-4.98-1.4l-.36-.22-3.58.93.95-3.5-.23-.37A9.96 9.96 0 0 1 2 11.99C2 6.48 6.49 2 12 2s10 4.48 10 9.99S17.51 22 12 22Zm5.53-7.73c-.28-.14-1.64-.81-1.89-.9-.25-.09-.43-.14-.62.14-.19.28-.7.9-.86 1.09-.16.19-.31.22-.59.08-.28-.14-1.2-.44-2.29-1.41-.85-.76-1.42-1.7-1.58-1.98-.16-.28-.02-.43.12-.56.12-.12.28-.31.42-.47.14-.16.19-.28.28-.47.09-.19.05-.36-.02-.5-.07-.14-.62-1.49-.85-2.04-.22-.54-.45-.47-.62-.48h-.53c-.19 0-.47.07-.72.36-.25.28-.94.91-.94 2.22 0 1.31.96 2.57 1.09 2.75.14.19 1.88 2.87 4.55 4.02.64.28 1.14.44 1.53.56.64.2 1.23.17 1.7.1.52-.08 1.64-.68 1.87-1.34.23-.66.23-1.22.16-1.34-.07-.12-.25-.19-.53-.33Z"/>
+      </svg>
+    </a>
+
+    <style>
+      #whatsappBtn{transition: opacity 200ms ease-in-out, transform 200ms ease-in-out;}
+      .group:hover #whatsappBtn{transform: translateY(0) scale(1.1);}
+    </style>
+  </div>
+
+  <main>
+    <!-- Hero / Page header -->
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-b from-deepBlue-900 via-deepBlue-800/80 to-white"></div>
+      <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-tealAccent-500/20 blur-3xl"></div>
+      <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-tealAccent-500/15 blur-3xl"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white">
+            <span class="w-2 h-2 rounded-full bg-tealAccent-500"></span>
+            <span class="text-sm font-medium">Surgical Video Gallery</span>
+          </div>
+          <h1 class="mt-5 text-3xl sm:text-4xl font-bold text-white leading-tight">Video Gallery</h1>
+          <p class="mt-4 text-slate-100/90 text-base sm:text-lg">
+            A curated set of minimally invasive procedure videos.
+          </p>
+
+          <div class="mt-7 flex flex-col sm:flex-row gap-3">
+            <a href="index.html#procedures" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/10 text-white font-semibold border border-white/20 hover:bg-white/15">
+              View Procedures
+            </a>
+            <a href="index.html#pricing" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-tealAccent-500 text-white font-semibold hover:bg-tealAccent-600 shadow-soft">
+              View Pricing
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Videos -->
+    <section class="py-14 sm:py-18">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-end justify-between gap-6 flex-wrap">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-deepBlue-900">Featured Videos</h2>
+<p class="mt-2 text-slate-600 max-w-2xl">
+              Hover over any video card to preview it automatically — no click needed.
+            </p>
+            <p class="mt-2 text-sm text-slate-500 max-w-2xl">
+              Videos play muted on hover. Use the 🔊 button on the first card to enable sound.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="videosGrid">
+          <!-- Static video cards (no backend) -->
+          <article class="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-soft transition">
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-semibold text-slate-900">Laparoscopic Cholecystectomy</h3>
+                  <p class="text-sm text-slate-600 mt-1">Gallbladder removal procedure</p>
+                </div>
+                <span class="shrink-0 inline-flex items-center px-3 py-1 rounded-full bg-tealAccent-500/10 text-tealAccent-700 text-xs font-semibold">Featured</span>
+              </div>
+              <div class="mt-4 rounded-2xl bg-slate-50 border border-slate-200 overflow-hidden relative">
+                <div class="aspect-video bg-black">
+<iframe id="autoPlayVideo" class="w-full h-full" src="https://www.youtube.com/embed/MLms3yBRsgc?playsinline=1&rel=0" title="Laparoscopic Cholecystectomy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+                <button id="soundToggleBtn" type="button" class="absolute bottom-3 right-3 inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-black/70 text-white text-xs font-semibold hover:bg-black/85 focus:outline-none focus:ring-2 focus:ring-tealAccent-500 backdrop-blur" aria-label="Enable sound">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                  <span>Enable Sound</span>
+                </button>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <a class="text-tealAccent-600 font-semibold hover:underline" href="index.html#contact">Request Appointment</a>
+                <span class="text-xs text-slate-500">Duration: —</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-soft transition">
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-semibold text-slate-900">Laparoscopic Appendectomy</h3>
+                  <p class="text-sm text-slate-600 mt-1">Appendix removal via laparoscopy</p>
+                </div>
+                <span class="shrink-0 inline-flex items-center px-3 py-1 rounded-full bg-tealAccent-500/10 text-tealAccent-700 text-xs font-semibold">Featured</span>
+              </div>
+              <div class="mt-4 rounded-2xl bg-slate-50 border border-slate-200 overflow-hidden">
+                <div class="aspect-video bg-black">
+                  <iframe class="w-full h-full" src="https://www.youtube.com/embed/VB4y9Da6bLY" title="Laparoscopic Appendectomy" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <a class="text-tealAccent-600 font-semibold hover:underline" href="index.html#contact">Request Appointment</a>
+                <span class="text-xs text-slate-500">Duration: —</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-soft transition">
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-semibold text-slate-900">Diagnostic Laparoscopy</h3>
+                  <p class="text-sm text-slate-600 mt-1">Examination &amp; assessment</p>
+                </div>
+                <span class="shrink-0 inline-flex items-center px-3 py-1 rounded-full bg-tealAccent-500/10 text-tealAccent-700 text-xs font-semibold">Featured</span>
+              </div>
+              <div class="mt-4 rounded-2xl bg-slate-50 border border-slate-200 overflow-hidden">
+                <div class="aspect-video bg-black">
+                  <iframe class="w-full h-full" src="https://www.youtube.com/embed/35HiyJpH11U" title="Diagnostic Laparoscopy" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <a class="text-tealAccent-600 font-semibold hover:underline" href="index.html#contact">Request Appointment</a>
+                <span class="text-xs text-slate-500">Duration: —</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-soft transition">
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-semibold text-slate-900">Laparoscopic Hernia Repair</h3>
+                  <p class="text-sm text-slate-600 mt-1">Hernia repair via minimally invasive approach</p>
+                </div>
+                <span class="shrink-0 inline-flex items-center px-3 py-1 rounded-full bg-tealAccent-500/10 text-tealAccent-700 text-xs font-semibold">Featured</span>
+              </div>
+              <div class="mt-4 rounded-2xl bg-slate-50 border border-slate-200 overflow-hidden">
+                <div class="aspect-video bg-black">
+                  <iframe class="w-full h-full" src="https://www.youtube.com/embed/eJ3KEZ0mz1k" title="Laparoscopic Hernia Repair" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <a class="text-tealAccent-600 font-semibold hover:underline" href="index.html#contact">Request Appointment</a>
+                <span class="text-xs text-slate-500">Duration: —</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-soft transition">
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-semibold text-slate-900">Laparoscopic Sleeve Gastrectomy</h3>
+                  <p class="text-sm text-slate-600 mt-1">Weight-loss surgery (sleeve resection)</p>
+                </div>
+                <span class="shrink-0 inline-flex items-center px-3 py-1 rounded-full bg-tealAccent-500/10 text-tealAccent-700 text-xs font-semibold">Featured</span>
+              </div>
+              <div class="mt-4 rounded-2xl bg-slate-50 border border-slate-200 overflow-hidden">
+                <div class="aspect-video bg-black">
+                  <iframe class="w-full h-full" src="https://www.youtube.com/embed/35HiyJpH11U" title="Laparoscopic Sleeve Gastrectomy" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <a class="text-tealAccent-600 font-semibold hover:underline" href="index.html#contact">Request Appointment</a>
+                <span class="text-xs text-slate-500">Duration: —</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-soft transition">
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-semibold text-slate-900">Laparoscopic Nissen Fundoplication</h3>
+                  <p class="text-sm text-slate-600 mt-1">Anti-reflux surgery (GERD)</p>
+                </div>
+                <span class="shrink-0 inline-flex items-center px-3 py-1 rounded-full bg-tealAccent-500/10 text-tealAccent-700 text-xs font-semibold">Featured</span>
+              </div>
+              <div class="mt-4 rounded-2xl bg-slate-50 border border-slate-200 overflow-hidden">
+                <div class="aspect-video bg-black">
+                  <iframe class="w-full h-full" src="https://www.youtube.com/embed/YrYhhtW4tjk" title="Laparoscopic Nissen Fundoplication" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <a class="text-tealAccent-600 font-semibold hover:underline" href="index.html#contact">Request Appointment</a>
+                <span class="text-xs text-slate-500">Duration: —</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="mt-10 rounded-3xl border border-slate-200 bg-slate-50 p-6">
+          <h3 class="font-semibold text-slate-900">Important note</h3>
+          <p class="mt-2 text-slate-600 text-sm">
+            These videos are for education and awareness only and do not replace a medical consultation.
+            For appointment and pricing, contact Dr. Bello via WhatsApp or the Pricing/Contact sections on the home page.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer (simple) -->
+    <footer class="py-10 border-t border-slate-200 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 flex-wrap">
+        <div class="text-sm text-slate-600">© <span id="year"></span> Mindwave diggital concept. All rights reserved.</div>
+        <div class="text-sm">
+          <a class="text-tealAccent-600 hover:underline font-semibold" href="index.html#contact">Contact</a>
+          <span class="text-slate-400"> · </span>
+          <a class="text-tealAccent-600 hover:underline font-semibold" href="https://wa.me/08036893332" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+// WhatsApp button hide-on-scroll + reveal on scroll-up
+
+    (function initWhatsAppScrollBehavior() {
+      const btn = document.getElementById('whatsappBtn');
+      if (!btn) return;
+
+      const THRESHOLD_PX = 150;
+      let lastY = window.scrollY || 0;
+      let ticking = false;
+
+      function applyState(nextY) {
+        const dy = nextY - lastY;
+        const absDy = Math.abs(dy);
+        const scrolledPast = nextY > THRESHOLD_PX;
+
+        if (scrolledPast && dy > 0 && absDy > 2) {
+          btn.style.opacity = '0';
+          btn.style.transform = 'translateY(24px)';
+          btn.setAttribute('aria-hidden', 'true');
+        } else if (dy < 0 || !scrolledPast) {
+          btn.style.opacity = '1';
+          btn.style.transform = 'translateY(0)';
+          btn.removeAttribute('aria-hidden');
+        }
+      }
+
+      window.addEventListener('scroll', () => {
+        const nextY = window.scrollY || 0;
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(() => {
+            applyState(nextY);
+            lastY = nextY;
+            ticking = false;
+          });
+        }
+      }, { passive: true });
+
+      btn.style.opacity = '1';
+      btn.style.transform = 'translateY(0)';
+    })();
+
+    const menuBtn = document.getElementById('menuBtn');
+    const menuPanel = document.getElementById('menuPanel');
+
+    if (menuBtn && menuPanel) {
+      menuBtn.addEventListener('click', () => {
+        const isHidden = menuPanel.classList.contains('hidden');
+        menuPanel.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+// Hover-to-play video previews (all cards) + sound toggle for the first card
+    (function initVideoHoverPlay() {
+      const grid = document.getElementById('videosGrid');
+      if (!grid) return;
+
+      const iframes = Array.from(grid.querySelectorAll('iframe'));
+      if (!iframes.length) return;
+
+      // Map each iframe to its card (closest article)
+      const cards = iframes.map(iframe => ({
+        iframe,
+        card: iframe.closest('article')
+      })).filter(entry => entry.card);
+
+      const soundBtn = document.getElementById('soundToggleBtn');
+
+      // Track the currently playing (hovered) iframe so we can pause the
+      // previous card before starting a new one.
+      let activeIframe = null;
+
+      function withAutoplayMuted(src) {
+        const cleaned = src
+          .replace(/([?&])autoplay=1(&|$)/, (m, p1, p2) => p2 ? p1 : '')
+          .replace(/mute=[01]/, '');
+        const sep = cleaned.includes('?') ? '&' : '?';
+        return cleaned + sep + 'autoplay=1&mute=1';
+      }
+
+      function pauseIframe(entry) {
+        // Reset to a clean URL without autoplay so the embed returns to a
+        // static thumbnail (paused) state.
+        const current = entry.iframe.getAttribute('src') || '';
+        const base = current
+          .replace(/([?&])autoplay=1(&|$)/, (m, p1, p2) => p2 ? p1 : '')
+          .replace(/[?&]autoplay=1/g, '')
+          .replace(/&mute=1/g, '')
+          .replace(/mute=1&/, '')
+          .replace(/mute=1$/, '');
+        // Preserve the "mute=0" from the sound toggle so the first card keeps its sound preference.
+        const finalSrc = base.includes('mute=0')
+          ? base
+          : base.replace(/mute=1/g, '');
+        entry.iframe.setAttribute('src', finalSrc);
+      }
+
+      function playEntry(entry) {
+        // Pause the previously hovered card (if any)
+        if (activeIframe && activeIframe !== entry.iframe) {
+          const prev = cards.find(c => c.iframe === activeIframe);
+          if (prev) pauseIframe(prev);
+        }
+
+        const src = entry.iframe.getAttribute('src') || '';
+        // If the user already enabled sound on the first card (mute=0), keep it.
+        const keepSound = entry.iframe === iframes[0] && src.includes('mute=0');
+        const newSrc = keepSound
+          ? src.replace(/([?&])autoplay=1(&|$)/, (m, p1, p2) => p2 ? p1 : '') + (src.includes('autoplay') ? '' : '&autoplay=1')
+          : withAutoplayMuted(src);
+
+        entry.iframe.setAttribute('src', newSrc);
+        activeIframe = entry.iframe;
+      }
+
+      let hoverTimer = null;
+
+      cards.forEach(entry => {
+        entry.card.addEventListener('mouseenter', () => {
+          clearTimeout(hoverTimer);
+          hoverTimer = setTimeout(() => playEntry(entry), 200);
+        });
+
+        entry.card.addEventListener('mouseleave', () => {
+          clearTimeout(hoverTimer);
+          if (activeIframe === entry.iframe) {
+            pauseIframe(entry);
+            activeIframe = null;
+          }
+        });
+      });
+
+      // Sound toggle for the first card: when hovered, the preview plays muted.
+      // Clicking this button reloads the iframe with sound on (user gesture).
+      if (soundBtn && iframes[0]) {
+        soundBtn.addEventListener('click', () => {
+          const src = iframes[0].getAttribute('src') || '';
+          if (src.includes('mute=1')) {
+            const unmutedSrc = src.replace('mute=1', 'mute=0');
+            iframes[0].setAttribute('src', unmutedSrc);
+            soundBtn.setAttribute('aria-label', 'Mute sound');
+            soundBtn.querySelector('span').textContent = 'Mute Sound';
+          } else {
+            const mutedSrc = src.replace('mute=0', 'mute=1');
+            iframes[0].setAttribute('src', mutedSrc);
+            soundBtn.setAttribute('aria-label', 'Enable sound');
+            soundBtn.querySelector('span').textContent = 'Enable Sound';
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
+

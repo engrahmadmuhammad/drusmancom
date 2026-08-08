@@ -1,0 +1,1290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dr. Usman Muhammad Bello | Laparoscopic Surgery Consultant</title>
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            deepBlue: { 900: '#1e3a8a' },
+            tealAccent: { 500: '#14b8a6', 600: '#0d9488' }
+          },
+          boxShadow: {
+            soft: '0 10px 30px rgba(30, 58, 138, 0.12)'
+          }
+        }
+      }
+    }
+  </script>
+
+<style>
+    html { scroll-behavior: smooth; }
+    section { scroll-margin-top: 88px; }
+
+    /* Rotating hero background (images: ./image/1.jpeg .. ./image/4.jpeg) */
+    body{
+      background-repeat: no-repeat;
+      background-position: center;
+      /* Reduce how much of the image is shown by default */
+      background-size: 110% auto;
+      background-attachment: fixed;
+      background-image: url('./image/1.jpeg');
+      transition: background-image 900ms ease-in-out;
+    }
+
+    /* Mobile: avoid huge fixed background scaling issues */
+    @media (max-width: 640px){
+      body{ background-size: 130% auto; }
+    }
+    .bg-overlay{
+      background: linear-gradient(to bottom, rgba(255,255,255,0.90), rgba(255,255,255,0.90));
+    }
+  </style>
+</head>
+
+<body class="bg-white text-slate-800">
+  <!-- Header / Navigation -->
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#home" class="flex items-center gap-3" aria-label="Go to home">
+          <img src="./m bello.jpeg" alt="Logo of Dr. Usman Muhammad Bello" class="w-10 h-10 rounded-full object-cover" />
+          <div class="leading-tight">
+            <div class="font-semibold text-slate-900">Dr. Usman Muhammad Bello</div>
+            <div class="text-xs text-slate-600">Laparoscopic Surgery Consultant</div>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-1">
+          <a class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-deepBlue-900 hover:bg-slate-50" href="#home">Home</a>
+          <a class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-deepBlue-900 hover:bg-slate-50" href="#about">About</a>
+          <a class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-deepBlue-900 hover:bg-slate-50" href="#videos">Videos</a>
+          <a class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-deepBlue-900 hover:bg-slate-50" href="#pricing">Pricing</a>
+          <a class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-deepBlue-900 hover:bg-slate-50" href="#contact">Contact</a>
+          <a class="px-3 py-2 rounded-lg text-sm font-medium text-tealAccent-600 hover:text-deepBlue-900 hover:bg-slate-50" href="./admin.html">\</a>
+
+        </nav>
+
+        <!-- Hamburger menu button (mobile) -->
+        <button
+          id="menuBtn"
+          class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 hover:bg-slate-50"
+aria-label="Open menu"
+          aria-expanded="false"
+          type="button"
+        >
+          <!-- three lines -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu panel -->
+    <div id="menuPanel" class="hidden md:hidden border-t border-slate-200 bg-white">
+      <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 grid gap-2">
+        <a class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-deepBlue-900 hover:bg-slate-50" href="#home">Home</a>
+        <a class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-deepBlue-900 hover:bg-slate-50" href="#about">About</a>
+        <a class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-deepBlue-900 hover:bg-slate-50" href="#videos">Videos</a>
+        <a class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-deepBlue-900 hover:bg-slate-50" href="#pricing">Pricing</a>
+        <a class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-deepBlue-900 hover:bg-slate-50" href="#contact">Contact</a>
+        <a class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-deepBlue-900 hover:bg-slate-50" href="./admin.html">\</a>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- WhatsApp button (moved OUTSIDE header so it stays fixed to the real viewport,
+       not the header's box — headers with backdrop-blur/filter create their own
+       containing block for position:fixed children, which was pinning the button
+       near the top instead of the bottom of the screen) -->
+  <!-- Mindwave Assistant + WhatsApp (fixed buttons) -->
+  <div class="fixed right-4" style="bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateZ(0); z-index: 9999;">
+    <!-- Mindwave Assistant button -->
+    <style>
+      #whatsappBtn{transition: opacity 200ms ease-in-out, transform 200ms ease-in-out;}
+      #mindwaveBtn{transition: opacity 200ms ease-in-out, transform 200ms ease-in-out;}
+    </style>
+
+    <button
+      id="mindwaveBtn"
+      type="button"
+      class="group inline-flex items-center justify-center w-14 h-14 rounded-full bg-deepBlue-900 text-white shadow-[0_12px_30px_rgba(30,58,138,0.35)] hover:bg-deepBlue-900/95 focus:outline-none focus:ring-2 focus:ring-deepBlue-900 focus:ring-offset-2 will-change-transform"
+      aria-label="Open Mindwave Assistant"
+      aria-expanded="false"
+      style="display:block; margin-bottom: 14px;"
+    >
+      <span class="select-none font-bold tracking-wide text-sm">chart</span>
+    </button>
+
+    <!-- Mindwave Assistant widget -->
+    <div
+      id="mindwaveWidget"
+      class="hidden"
+      role="dialog"
+      aria-label="Mindwave Assistant chat"
+      aria-modal="false"
+      style="width: 340px; max-width: calc(100vw - 2rem);"
+    >
+      <div class="bg-white border border-slate-200 rounded-3xl shadow-[0_18px_50px_rgba(2,6,23,0.18)] overflow-hidden">
+        <div class="flex items-center justify-between gap-3 px-4 py-3 bg-slate-50 border-b border-slate-200">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-deepBlue-900 text-white flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2a7 7 0 0 0-7 7c0 2.1.9 4 2.3 5.3L6 21l6-3 6 3-1.3-6.7A7 7 0 0 0 12 2zm0 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm1 5h-2v-2h2v2z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-semibold text-slate-900 text-sm">Mindwave Assistant</div>
+              <div class="text-xs text-slate-500">Quick guidance for appointments</div>
+            </div>
+          </div>
+
+          <button id="mindwaveCloseBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100" aria-label="Close Mindwave Assistant">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="mindwaveMessages" class="px-4 py-3 max-h-72 overflow-auto bg-white">
+          <div class="text-xs text-slate-500 mb-2">Start by asking about your condition or booking.</div>
+          <div class="space-y-3">
+            <div class="flex">
+              <div class="max-w-[80%] rounded-2xl bg-slate-100 border border-slate-200 px-3 py-2 text-sm text-slate-800">
+                Hi, I’m <span class="font-semibold">Mindwave Assistant</span>. I can help you choose the right next step and guide you to WhatsApp for pricing/booking.
+                <div class="mt-2 text-xs text-slate-500">Try: “I have abdominal pain” or “I want a consultation”.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-4 py-3 border-t border-slate-200 bg-slate-50">
+          <div class="flex flex-wrap gap-2 mb-3">
+            <button type="button" class="mindwaveQuick text-xs px-3 py-1 rounded-full bg-deepBlue-900 text-white hover:bg-deepBlue-900/95">Book an appointment</button>
+            <button type="button" class="mindwaveQuick text-xs px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">What is laparoscopy?</button>
+            <button type="button" class="mindwaveQuick text-xs px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">Post-op advice</button>
+          </div>
+
+          <form id="mindwaveForm" class="flex gap-2" autocomplete="off">
+            <input
+              id="mindwaveInput"
+              type="text"
+              placeholder="Type your message..."
+              class="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-deepBlue-900/30 focus:border-deepBlue-900"
+              required
+            />
+            <button type="submit" class="inline-flex items-center justify-center px-3 py-2 rounded-xl bg-tealAccent-500 text-white font-semibold hover:bg-tealAccent-600 shadow-soft" aria-label="Send">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 2 11 13" />
+                <path d="M22 2 15 22 11 13 2 9 22 2Z" />
+              </svg>
+            </button>
+          </form>
+          <div class="mt-2 text-[11px] text-slate-500">
+            Not a substitute for emergency care. For emergencies, use the WhatsApp button or call 08036893332.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WhatsApp button -->
+    <div class="group" aria-hidden="true">
+      <a
+        id="whatsappBtn"
+        href="https://wa.me/08036893332"
+        target="_blank"
+        rel="noopener"
+        class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-tealAccent-500 text-white shadow-[0_12px_30px_rgba(20,184,166,0.35)] hover:bg-tealAccent-600 focus:outline-none focus:ring-2 focus:ring-tealAccent-500 focus:ring-offset-2 will-change-transform transition-opacity"
+        aria-label="Chat with Dr. Usman (Assistant)"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.52 3.48A11.94 11.94 0 0 0 12 0C5.37 0 .01 5.36.01 11.99c0 2.11.55 4.15 1.61 5.96L0 24l6.25-1.62c1.74.95 3.8 1.62 5.75 1.62 6.63 0 11.99-5.36 11.99-11.99 0-3.18-1.24-6.18-3.47-8.51ZM12 22c-1.76 0-3.48-.48-4.98-1.4l-.36-.22-3.58.93.95-3.5-.23-.37A9.96 9.96 0 0 1 2 11.99C2 6.48 6.49 2 12 2s10 4.48 10 9.99S17.51 22 12 22Zm5.53-7.73c-.28-.14-1.64-.81-1.89-.9-.25-.09-.43-.14-.62.14-.19.28-.7.9-.86 1.09-.16.19-.31.22-.59.08-.28-.14-1.2-.44-2.29-1.41-.85-.76-1.42-1.7-1.58-1.98-.16-.28-.02-.43.12-.56.12-.12.28-.31.42-.47.14-.16.19-.28.28-.47.09-.19.05-.36-.02-.5-.07-.14-.62-1.49-.85-2.04-.22-.54-.45-.47-.62-.48h-.53c-.19 0-.47.07-.72.36-.25.28-.94.91-.94 2.22 0 1.31.96 2.57 1.09 2.75.14.19 1.88 2.87 4.55 4.02.64.28 1.14.44 1.53.56.64.2 1.23.17 1.7.1.52-.08 1.64-.68 1.87-1.34.23-.66.23-1.22.16-1.34-.07-.12-.25-.19-.53-.33Z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-b from-deepBlue-900 via-deepBlue-900/80 to-white bg-overlay"></div>
+      <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-tealAccent-500/20 blur-3xl"></div>
+      <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-tealAccent-500/15 blur-3xl"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="grid lg:grid-cols-12 items-center gap-10">
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white">
+              <span class="w-2 h-2 rounded-full bg-tealAccent-500"></span>
+              <span class="text-sm font-medium">Laparoscopic Surgery with Minimal Tissue Damage</span>
+            </div>
+
+            <h1 class="mt-5 text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
+              Dr. Usman Muhammad Bello
+              <span class="block text-tealAccent-500 mt-2">Laparoscopic Surgeon</span>
+            </h1>
+
+            <p class="mt-5 text-slate-100/90 text-base sm:text-lg max-w-xl">
+              Laparoscopic surgery uses small incisions for a faster recovery and reliable clinical outcomes.
+              Each patient receives careful assessment—pre-operative evaluation, clear counseling, and close follow-up after surgery.
+            </p>
+
+            <div class="mt-7 flex flex-col sm:flex-row gap-3">
+              <a href="#contact" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-tealAccent-500 text-white font-semibold hover:bg-tealAccent-600 shadow-soft">
+                Book an Appointment
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </a>
+              <a href="#videos" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/10 text-white font-semibold border border-white/20 hover:bg-white/15">
+                View Videos
+              </a>
+            </div>
+
+
+            <div class="mt-8 grid sm:grid-cols-3 gap-4">
+              <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
+              <div class="text-white font-semibold">Laparoscopy</div>
+                <div class="text-slate-100/80 text-sm mt-1">Minimally invasive approach</div>
+              </div>
+              <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
+                <div class="text-white font-semibold">Consultation</div>
+                <div class="text-slate-100/80 text-sm mt-1">Clear explanations and guidance</div>
+              </div>
+              <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
+                <div class="text-white font-semibold">Safety</div>
+                <div class="text-slate-100/80 text-sm mt-1">Evidence-based preparation</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="relative">
+              <div class="bg-white/10 border border-white/15 rounded-3xl p-6">
+                <div class="flex items-center gap-5">
+                  <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white/10 border border-white/25 overflow-hidden flex items-center justify-center">
+                    <img src="./m bello.jpeg" alt="Logo of Dr. Usman Muhammad Bello" class="w-full h-full object-cover" />
+                  </div>
+
+                  <div>
+              <div class="text-white font-semibold text-lg">Preparation & Patient Care</div>
+                    <div class="text-slate-100/80 text-sm mt-1">Care tailored by a qualified specialist</div>
+              <div class="mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tealAccent-500/15 border border-tealAccent-500/30 text-tealAccent-100">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 6L9 17l-5-5" />
+                      </svg>
+                      <span class="text-xs font-medium">Professional-grade care</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-6 grid gap-3">
+              <div class="rounded-2xl bg-white/10 border border-white/15 p-4">
+                    <div class="text-white text-sm font-medium">Surgical Expertise</div>
+                    <div class="text-tealAccent-500 font-semibold mt-1">Advanced Laparoscopic Care</div>
+                    <div class="text-slate-100/80 text-sm mt-1">Gallbladder, appendectomy, diagnostic laparoscopy, and more.</div>
+                  </div>
+                  <div class="rounded-2xl bg-white/10 border border-white/15 p-4">
+                    <div class="text-white text-sm font-medium">A Patient-Centered Approach</div>
+                    <div class="text-slate-100/80 text-sm mt-1">Clear explanations, a structured care plan, and follow-up.</div>
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="hidden sm:block absolute -bottom-6 -left-6 w-32 h-32 rounded-full bg-tealAccent-500/25 blur-2xl"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-14 sm:py-18">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+            <h2 class="text-3xl sm:text-4xl font-bold text-deepBlue-900">About Us</h2>
+              <p class="mt-4 text-slate-600">
+            Dr. Usman Muhammad Bello <span class="font-semibold text-slate-800">is a laparoscopic surgery consultant</span>.
+            His focus is minimally invasive surgery—carefully prepared with pre-operative assessment,
+            clear discussion with the patient, and close follow-up to support safety and quicker recovery.
+          </p>
+        </div>
+
+        <div class="mt-10 grid md:grid-cols-3 gap-5">
+          <div class="rounded-3xl border border-slate-200 p-6">
+            <div class="w-12 h-12 rounded-2xl bg-tealAccent-500/10 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-tealAccent-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-3-3v6m8 2a9 9 0 11-16-5 9 9 0 0116 5z" />
+              </svg>
+            </div>
+            <h3 class="mt-4 font-semibold text-slate-900">Expertise in Minimally Invasive Procedures</h3>
+            <p class="mt-2 text-slate-600 text-sm">Modern laparoscopic techniques for a wide range of conditions and carefully planned outcomes.</p>
+          </div>
+
+          <div class="rounded-3xl border border-slate-200 p-6">
+            <div class="w-12 h-12 rounded-2xl bg-tealAccent-500/10 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-tealAccent-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m0-10V7m8 5a8 8 0 11-16 0 8 8 0 0116 0z" />
+              </svg>
+            </div>
+            <h3 class="mt-4 font-semibold text-slate-900">Trust & Respect in Care</h3>
+            <p class="mt-2 text-slate-600 text-sm">Clear information before and after surgery, so you can feel confident and supported.</p>
+
+          </div>
+
+          <div class="rounded-3xl border border-slate-200 p-6">
+            <div class="w-12 h-12 rounded-2xl bg-tealAccent-500/10 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-tealAccent-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="mt-4 font-semibold text-slate-900">Recovery Planning</h3>
+            <p class="mt-2 text-slate-600 text-sm">Guidance that supports healing, follow-up, and a healthy life ahead.</p>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Projects Grid (iframe embeds placeholders) -->
+    <section id="videos" class="py-14 sm:py-18 bg-slate-50/70 border-y border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-end justify-between gap-6 flex-wrap">
+          <div>
+            <h2 class="text-3xl sm:text-4xl font-bold text-deepBlue-900">Video Services</h2>
+            <p class="mt-3 text-slate-600 max-w-2xl">Example video gallery. If you have procedure videos, replace the placeholder iframe links.</p>
+            <p class="mt-2 text-sm text-slate-500 max-w-2xl">
+              Hover over any video card to preview it automatically — no click needed.
+            </p>
+          </div>
+          <a href="#pricing" class="inline-flex items-center gap-2 text-tealAccent-600 font-semibold hover:underline">
+            View Pricing
+
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+
+<div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="videosGrid">
+          <!-- Static video cards (no backend) -->
+          <article class="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-soft transition">
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-semibold text-slate-900">Laparoscopic Cholecystectomy</h3>
+                  <p class="text-sm text-slate-600 mt-1">Gallbladder removal procedure</p>
+                </div>
+                <span class="shrink-0 inline-flex items-center px-3 py-1 rounded-full bg-tealAccent-500/10 text-tealAccent-700 text-xs font-semibold">Featured</span>
+              </div>
+              <div class="mt-4 rounded-2xl bg-slate-50 border border-slate-200 overflow-hidden relative">
+                <div class="aspect-video bg-black">
+                  <iframe id="autoPlayVideo" class="w-full h-full" src="https://www.youtube.com/embed/MLms3yBRsgc?playsinline=1&rel=0" title="Laparoscopic Cholecystectomy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+                <button id="soundToggleBtn" type="button" class="absolute bottom-3 right-3 inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-black/70 text-white text-xs font-semibold hover:bg-black/85 focus:outline-none focus:ring-2 focus:ring-tealAccent-500 backdrop-blur" aria-label="Enable sound">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                  <span>Enable Sound</span>
+                </button>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <a class="text-tealAccent-600 font-semibold hover:underline" href="#contact">Request Appointment</a>
+                <span class="text-xs text-slate-500">Estimated duration: —</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-soft transition">
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-semibold text-slate-900">Laparoscopic Appendectomy</h3>
+                  <p class="text-sm text-slate-600 mt-1">Appendix removal via laparoscopy</p>
+                </div>
+                <span class="shrink-0 inline-flex items-center px-3 py-1 rounded-full bg-tealAccent-500/10 text-tealAccent-700 text-xs font-semibold">Featured</span>
+              </div>
+              <div class="mt-4 rounded-2xl bg-slate-50 border border-slate-200 overflow-hidden">
+                <div class="aspect-video bg-black">
+                  <iframe class="w-full h-full" src="https://www.youtube.com/embed/VB4y9Da6bLY" title="Laparoscopic Appendectomy" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <a class="text-tealAccent-600 font-semibold hover:underline" href="#contact">Request Appointment</a>
+                <span class="text-xs text-slate-500">Estimated duration: —</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-soft transition">
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-semibold text-slate-900">Diagnostic Laparoscopy</h3>
+                  <p class="text-sm text-slate-600 mt-1">Examination &amp; assessment</p>
+                </div>
+                <span class="shrink-0 inline-flex items-center px-3 py-1 rounded-full bg-tealAccent-500/10 text-tealAccent-700 text-xs font-semibold">Featured</span>
+              </div>
+              <div class="mt-4 rounded-2xl bg-slate-50 border border-slate-200 overflow-hidden">
+                <div class="aspect-video bg-black">
+                  <iframe class="w-full h-full" src="https://www.youtube.com/embed/35HiyJpH11U" title="Diagnostic Laparoscopy" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <a class="text-tealAccent-600 font-semibold hover:underline" href="#contact">Request Appointment</a>
+                <span class="text-xs text-slate-500">Estimated duration: —</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-soft transition">
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-semibold text-slate-900">Laparoscopic Hernia Repair</h3>
+                  <p class="text-sm text-slate-600 mt-1">Hernia repair via minimally invasive approach</p>
+                </div>
+                <span class="shrink-0 inline-flex items-center px-3 py-1 rounded-full bg-tealAccent-500/10 text-tealAccent-700 text-xs font-semibold">Featured</span>
+              </div>
+              <div class="mt-4 rounded-2xl bg-slate-50 border border-slate-200 overflow-hidden">
+                <div class="aspect-video bg-black">
+                  <iframe class="w-full h-full" src="https://www.youtube.com/embed/eJ3KEZ0mz1k" title="Laparoscopic Hernia Repair" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <a class="text-tealAccent-600 font-semibold hover:underline" href="#contact">Request Appointment</a>
+                <span class="text-xs text-slate-500">Estimated duration: —</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-soft transition">
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-semibold text-slate-900">Laparoscopic Sleeve Gastrectomy</h3>
+                  <p class="text-sm text-slate-600 mt-1">Weight-loss surgery (sleeve resection)</p>
+                </div>
+                <span class="shrink-0 inline-flex items-center px-3 py-1 rounded-full bg-tealAccent-500/10 text-tealAccent-700 text-xs font-semibold">Featured</span>
+              </div>
+              <div class="mt-4 rounded-2xl bg-slate-50 border border-slate-200 overflow-hidden">
+                <div class="aspect-video bg-black">
+                  <iframe class="w-full h-full" src="https://www.youtube.com/embed/35HiyJpH11U" title="Laparoscopic Sleeve Gastrectomy" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <a class="text-tealAccent-600 font-semibold hover:underline" href="#contact">Request Appointment</a>
+                <span class="text-xs text-slate-500">Estimated duration: —</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-soft transition">
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-semibold text-slate-900">Laparoscopic Nissen Fundoplication</h3>
+                  <p class="text-sm text-slate-600 mt-1">Anti-reflux surgery (GERD)</p>
+                </div>
+                <span class="shrink-0 inline-flex items-center px-3 py-1 rounded-full bg-tealAccent-500/10 text-tealAccent-700 text-xs font-semibold">Featured</span>
+              </div>
+              <div class="mt-4 rounded-2xl bg-slate-50 border border-slate-200 overflow-hidden">
+                <div class="aspect-video bg-black">
+                  <iframe class="w-full h-full" src="https://www.youtube.com/embed/YrYhhtW4tjk" title="Laparoscopic Nissen Fundoplication" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <a class="text-tealAccent-600 font-semibold hover:underline" href="#contact">Request Appointment</a>
+                <span class="text-xs text-slate-500">Estimated duration: —</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+
+        <div class="mt-10 rounded-3xl border border-slate-200 bg-slate-50 p-6">
+          <h3 class="font-semibold text-slate-900">Important Information</h3>
+          <p class="mt-2 text-slate-600 text-sm">
+            These videos are for education and awareness only. They do not replace clinical diagnosis.
+            For booking and pricing, please use the Contact form or WhatsApp.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="py-14 sm:py-18">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-end justify-between gap-6 flex-wrap">
+          <div>
+            <h2 class="text-3xl sm:text-4xl font-bold text-deepBlue-900">Pricing (Naira)</h2>
+            <p class="mt-3 text-slate-600 max-w-2xl">
+              Pricing details for consultation and select laparoscopic surgeries.
+              The final total may vary based on diagnosis and hospital requirements.
+            </p>
+          </div>
+          <div class="text-sm text-slate-500">All amounts shown are in ₦ (Naira)</div>
+        </div>
+
+        <div class="mt-10 grid lg:grid-cols-2 gap-6">
+          <div class="rounded-3xl border border-slate-200 p-6 bg-white shadow-sm">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-xl font-semibold text-slate-900">Consultation</h3>
+                <p class="mt-1 text-slate-600 text-sm">Initial assessment and surgical planning.</p>
+              </div>
+              <div class="text-right">
+                <div class="text-3xl font-extrabold text-deepBlue-900">₦250,000</div>
+                <div class="text-sm text-slate-500">Per visit</div>
+              </div>
+            </div>
+
+            <ul class="mt-5 space-y-2 text-sm text-slate-700">
+              <li class="flex gap-2"><span class="mt-1 w-5 h-5 inline-flex items-center justify-center rounded-full bg-tealAccent-500/10 text-tealAccent-600">✓</span> History & physical examination</li>
+              <li class="flex gap-2"><span class="mt-1 w-5 h-5 inline-flex items-center justify-center rounded-full bg-tealAccent-500/10 text-tealAccent-600">✓</span> Review of results & preparation</li>
+              <li class="flex gap-2"><span class="mt-1 w-5 h-5 inline-flex items-center justify-center rounded-full bg-tealAccent-500/10 text-tealAccent-600">✓</span> Pre-operative discussion</li>
+            </ul>
+          </div>
+
+          <div class="rounded-3xl border border-slate-200 p-6 bg-white shadow-sm">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-xl font-semibold text-slate-900">Surgery (Laparoscopic)</h3>
+                <p class="mt-1 text-slate-600 text-sm">WhatsApp to get an accurate price for your case.</p>
+              </div>
+            </div>
+
+            <div class="mt-5 space-y-3">
+              <div class="flex items-center justify-between gap-4 rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3">
+                <div class="font-semibold text-slate-900">Cholecystectomy</div>
+                <div class="text-right">
+                  <a
+                    href="https://wa.me/08036893332"
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-tealAccent-500 text-white font-semibold hover:bg-tealAccent-600 shadow-soft"
+                    aria-label="WhatsApp Price for Cholecystectomy"
+                  >
+                    <span>WhatsApp Price</span>
+                  </a>
+                  <div class="text-xs text-slate-500 mt-1">Gallbladder removal</div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-4 rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3">
+                <div class="font-semibold text-slate-900">Appendectomy</div>
+                <div class="text-right">
+                  <a
+                    href="https://wa.me/08036893332"
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-tealAccent-500 text-white font-semibold hover:bg-tealAccent-600 shadow-soft"
+                    aria-label="WhatsApp Price for Appendectomy"
+                  >
+                    <span>WhatsApp Price</span>
+                  </a>
+                  <div class="text-xs text-slate-500 mt-1">Appendix removal via laparoscopy</div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-4 rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3">
+                <div class="font-semibold text-slate-900">Diagnostic Laparoscopy</div>
+                <div class="text-right">
+                  <a
+                    href="https://wa.me/08036893332"
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-tealAccent-500 text-white font-semibold hover:bg-tealAccent-600 shadow-soft"
+                    aria-label="WhatsApp Price for Diagnostic Laparoscopy"
+                  >
+                    <span>WhatsApp Price</span>
+                  </a>
+                  <div class="text-xs text-slate-500 mt-1">Examination & assessment</div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-4 rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3">
+                <div class="font-semibold text-slate-900">Hernia Repair</div>
+                <div class="text-right">
+                  <a
+                    href="https://wa.me/08036893332"
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-tealAccent-500 text-white font-semibold hover:bg-tealAccent-600 shadow-soft"
+                    aria-label="WhatsApp Price for Hernia Repair"
+                  >
+                    <span>WhatsApp Price</span>
+                  </a>
+                  <div class="text-xs text-slate-500 mt-1">Hernia repair via minimally invasive approach</div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-4 rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3">
+                <div class="font-semibold text-slate-900">Laparoscopic Sleeve Gastrectomy</div>
+                <div class="text-right">
+                  <a
+                    href="https://wa.me/08036893332"
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-tealAccent-500 text-white font-semibold hover:bg-tealAccent-600 shadow-soft"
+                    aria-label="WhatsApp Price for Laparoscopic Sleeve Gastrectomy"
+                  >
+                    <span>WhatsApp Price</span>
+                  </a>
+                  <div class="text-xs text-slate-500 mt-1">Weight-loss surgery (sleeve resection)</div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-4 rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3">
+                <div class="font-semibold text-slate-900">Laparoscopic Nissen Fundoplication</div>
+                <div class="text-right">
+                  <a
+                    href="https://wa.me/08036893332"
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-tealAccent-500 text-white font-semibold hover:bg-tealAccent-600 shadow-soft"
+                    aria-label="WhatsApp Price for Laparoscopic Nissen Fundoplication"
+                  >
+                    <span>WhatsApp Price</span>
+                  </a>
+                  <div class="text-xs text-slate-500 mt-1">Anti-reflux surgery (GERD)</div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-4 rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3">
+                <div class="font-semibold text-slate-900">Laparoscopic Adhesiolysis</div>
+                <div class="text-right">
+                  <a
+                    href="https://wa.me/08036893332"
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-tealAccent-500 text-white font-semibold hover:bg-tealAccent-600 shadow-soft"
+                    aria-label="WhatsApp Price for Laparoscopic Adhesiolysis"
+                  >
+                    <span>WhatsApp Price</span>
+                  </a>
+                  <div class="text-xs text-slate-500 mt-1">Release of abdominal adhesions</div>
+                </div>
+              </div>
+
+            </div>
+
+            <p class="mt-4 text-xs text-slate-500">
+              Note: The final price depends on diagnosis, severity, tests, and hospital requirements.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-3xl border border-slate-200 bg-tealAccent-500/5 p-6">
+          <h3 class="font-semibold text-deepBlue-900">How Pricing Is Confirmed</h3>
+          <p class="mt-2 text-slate-600 text-sm">
+            After your consultation, you will be given a detailed plan and price estimate based on your case.
+            Use the Contact form to request an appointment.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact" class="py-14 sm:py-18 bg-slate-50/70 border-t border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-end justify-between gap-6 flex-wrap">
+          <div>
+<h2 class="text-3xl sm:text-4xl font-bold text-deepBlue-900">Contact & Telemedicine</h2>
+            <p class="mt-3 text-slate-600 max-w-2xl">
+              Fill out this form to request an appointment or a telemedicine consultation. You will be contacted via WhatsApp/phone.
+            </p>
+          </div>
+          <div class="text-sm text-slate-500">If it's an emergency: please use the WhatsApp button at the bottom right.</div>
+        </div>
+
+        <div class="mt-10 grid lg:grid-cols-5 gap-6">
+          <div class="lg:col-span-2">
+            <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h3 class="font-semibold text-slate-900">Things You Should Prepare</h3>
+              <ul class="mt-4 space-y-2 text-sm text-slate-700">
+                <li class="flex gap-2"><span class="mt-1 w-5 h-5 inline-flex items-center justify-center rounded-full bg-tealAccent-500/10 text-tealAccent-600">✓</span> Describe your symptoms and medical history</li>
+                <li class="flex gap-2"><span class="mt-1 w-5 h-5 inline-flex items-center justify-center rounded-full bg-tealAccent-500/10 text-tealAccent-600">✓</span> Have relevant test results, reports, or photos ready</li>
+                <li class="flex gap-2"><span class="mt-1 w-5 h-5 inline-flex items-center justify-center rounded-full bg-tealAccent-500/10 text-tealAccent-600">✓</span> Choose your preferred date/time for an in-person visit or telemedicine session</li>
+              </ul>
+
+              <div class="mt-6 rounded-2xl bg-slate-50 border border-slate-200 p-4">
+                <div class="text-sm font-semibold text-slate-900">Medical Notice</div>
+                <p class="mt-2 text-sm text-slate-600">
+                  Submitting this form does not replace emergency care. If symptoms are severe, seek emergency hospital care immediately.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-3">
+            <form id="contactForm" class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm" novalidate>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="fullName" class="block text-sm font-medium text-slate-700">Your Name</label>
+                  <input id="fullName" name="fullName" type="text" required
+                    class="mt-1 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:ring-2 focus:ring-tealAccent-500/40 focus:border-tealAccent-500"
+                    placeholder="Enter your full name" />
+                  <p class="mt-1 text-xs text-red-600 hidden" id="errName">Please enter your name.</p>
+                </div>
+
+                <div>
+                  <label for="phone" class="block text-sm font-medium text-slate-700">Your Phone Number</label>
+                  <input id="phone" name="phone" type="tel" required
+                    class="mt-1 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:ring-2 focus:ring-tealAccent-500/40 focus:border-tealAccent-500"
+                    placeholder="e.g.: +234..." />
+                  <p class="mt-1 text-xs text-red-600 hidden" id="errPhone">Please enter a valid phone number.</p>
+                </div>
+              </div>
+
+              <div class="mt-4 grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="preferredDate" class="block text-sm font-medium text-slate-700">Preferred Date</label>
+                  <input id="preferredDate" name="preferredDate" type="date"
+                    class="mt-1 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:ring-2 focus:ring-tealAccent-500/40 focus:border-tealAccent-500" />
+                </div>
+                <div>
+                  <label for="procedure" class="block text-sm font-medium text-slate-700">Concern / What You're Seeking</label>
+                  <select id="procedure" name="procedure"
+                    class="mt-1 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:ring-2 focus:ring-tealAccent-500/40 focus:border-tealAccent-500">
+                    <option value="Laparoscopic Cholecystectomy">Laparoscopic Cholecystectomy</option>
+                    <option value="Laparoscopic Appendectomy">Laparoscopic Appendectomy</option>
+                    <option value="Diagnostic Laparoscopy">Diagnostic Laparoscopy</option>
+                    <option value="Laparoscopic Hernia Repair">Laparoscopic Hernia Repair</option>
+                    <option value="Laparoscopic Sleeve Gastrectomy">Laparoscopic Sleeve Gastrectomy</option>
+                    <option value="Laparoscopic Nissen Fundoplication">Laparoscopic Nissen Fundoplication</option>
+                    <option value="Laparoscopic Adhesiolysis">Laparoscopic Adhesiolysis</option>
+                    <option value="General Consultation" selected>General Consultation</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="mt-4">
+                <label for="message" class="block text-sm font-medium text-slate-700">Describe Your Condition</label>
+                <textarea id="message" name="message" required rows="4"
+                  class="mt-1 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:ring-2 focus:ring-tealAccent-500/40 focus:border-tealAccent-500"
+                  placeholder="Describe your symptoms, duration, and what you need help with..."></textarea>
+                <p class="mt-1 text-xs text-red-600 hidden" id="errMessage">Please provide a brief description.</p>
+              </div>
+
+              <div class="mt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <button type="submit"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-tealAccent-500 text-white font-semibold hover:bg-tealAccent-600 shadow-soft">
+                  Submit Telemedicine Request
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </button>
+                <div class="text-xs text-slate-500">
+                  For emergencies, please use WhatsApp.
+                </div>
+              </div>
+
+              <div id="formSuccess" class="hidden mt-4 rounded-2xl border border-tealAccent-500/30 bg-tealAccent-500/10 p-4">
+                <div class="font-semibold text-deepBlue-900">Your Request Has Been Received (Preview)</div>
+                <div class="text-sm text-slate-700 mt-1">Thank you! Your information has been prepared for review. If you have a backend, replace this demo.</div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 border-t border-slate-200 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 flex-wrap">
+        <div class="text-sm text-slate-600">© <span id="year"></span> Mindwave Digital Concepts. 2026</div>
+        <div class="text-sm flex items-center gap-2">
+          <a class="text-tealAccent-600 hover:underline font-semibold" href="http://www.youtube.com/@afrimedicshospital">Contact</a>
+          <span class="text-slate-400">·</span>
+          <a class="text-tealAccent-600 hover:underline font-semibold" href="https://wa.me/08036893332" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // WhatsApp button hide-on-scroll + reveal on scroll-up
+    (function initWhatsAppScrollBehavior() {
+      const btn = document.getElementById('whatsappBtn');
+      if (!btn) return;
+
+      const THRESHOLD_PX = 150;
+      let lastY = window.scrollY || 0;
+      let ticking = false;
+
+      function applyState(nextY) {
+        const dy = nextY - lastY;
+        const absDy = Math.abs(dy);
+        const scrolledPast = nextY > THRESHOLD_PX;
+
+        if (scrolledPast && dy > 0 && absDy > 2) {
+          btn.style.opacity = '0';
+          btn.style.transform = 'translateY(24px)';
+          btn.setAttribute('aria-hidden', 'true');
+        } else if (dy < 0 || !scrolledPast) {
+          btn.style.opacity = '1';
+          btn.style.transform = 'translateY(0)';
+          btn.removeAttribute('aria-hidden');
+        }
+      }
+
+      window.addEventListener('scroll', () => {
+        const nextY = window.scrollY || 0;
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(() => {
+            applyState(nextY);
+            lastY = nextY;
+            ticking = false;
+          });
+        }
+      }, { passive: true });
+
+      btn.style.opacity = '1';
+      btn.style.transform = 'translateY(0)';
+    })();
+
+// Hover-to-play video previews (all cards) + sound toggle for the first card
+    (function initVideoHoverPlay() {
+      const grid = document.getElementById('videosGrid');
+      if (!grid) return;
+
+      const iframes = Array.from(grid.querySelectorAll('iframe'));
+      if (!iframes.length) return;
+
+      // Map each iframe to its card (closest article)
+      const cards = iframes.map(iframe => ({
+        iframe,
+        card: iframe.closest('article')
+      })).filter(entry => entry.card);
+
+      const soundBtn = document.getElementById('soundToggleBtn');
+
+      // Track the currently playing (hovered) iframe so we can pause the
+      // previous card before starting a new one.
+      let activeIframe = null;
+
+      function stripAutoplay(src) {
+        return src
+          .replace(/([?&])autoplay=1(&|$)/, (m, p1, p2) => p2 ? p1 : '')
+          .replace(/([?&])autoplay=1(&|$)/, (m, p1, p2) => p2 ? p1 : '');
+      }
+
+      function withAutoplayMuted(src) {
+        const cleaned = src
+          .replace(/([?&])autoplay=1(&|$)/, (m, p1, p2) => p2 ? p1 : '')
+          .replace(/mute=[01]/, '');
+        const sep = cleaned.includes('?') ? '&' : '?';
+        return cleaned + sep + 'autoplay=1&mute=1';
+      }
+
+      function pauseIframe(entry) {
+        // Reset to a clean URL without autoplay so the embed returns to a
+        // static thumbnail (paused) state.
+        const current = entry.iframe.getAttribute('src') || '';
+        const base = current
+          .replace(/([?&])autoplay=1(&|$)/, (m, p1, p2) => p2 ? p1 : '')
+          .replace(/[?&]autoplay=1/g, '')
+          .replace(/&mute=1/g, '')
+          .replace(/mute=1&/, '')
+          .replace(/mute=1$/, '');
+        // Preserve the "mute=0" from the sound toggle so the first card keeps its sound preference.
+        const finalSrc = base.includes('mute=0')
+          ? base
+          : base.replace(/mute=1/g, '');
+        entry.iframe.setAttribute('src', finalSrc);
+      }
+
+      function playEntry(entry) {
+        // Pause the previously hovered card (if any)
+        if (activeIframe && activeIframe !== entry.iframe) {
+          const prev = cards.find(c => c.iframe === activeIframe);
+          if (prev) pauseIframe(prev);
+        }
+
+        const src = entry.iframe.getAttribute('src') || '';
+        // If the user already enabled sound on the first card (mute=0), keep it.
+        const keepSound = entry.iframe === iframes[0] && src.includes('mute=0');
+        const newSrc = keepSound
+          ? src.replace(/([?&])autoplay=1(&|$)/, (m, p1, p2) => p2 ? p1 : '') + (src.includes('autoplay') ? '' : '&autoplay=1')
+          : withAutoplayMuted(src);
+
+        entry.iframe.setAttribute('src', newSrc);
+        activeIframe = entry.iframe;
+      }
+
+      let hoverTimer = null;
+
+      cards.forEach(entry => {
+        entry.card.addEventListener('mouseenter', () => {
+          clearTimeout(hoverTimer);
+          hoverTimer = setTimeout(() => playEntry(entry), 200);
+        });
+
+        entry.card.addEventListener('mouseleave', () => {
+          clearTimeout(hoverTimer);
+          if (activeIframe === entry.iframe) {
+            pauseIframe(entry);
+            activeIframe = null;
+          }
+        });
+      });
+
+      // Sound toggle for the first card: when hovered, the preview plays muted.
+      // Clicking this button reloads the iframe with sound on (user gesture).
+      if (soundBtn && iframes[0]) {
+        soundBtn.addEventListener('click', () => {
+          const src = iframes[0].getAttribute('src') || '';
+          if (src.includes('mute=1')) {
+            const unmutedSrc = src.replace('mute=1', 'mute=0');
+            iframes[0].setAttribute('src', unmutedSrc);
+            soundBtn.setAttribute('aria-label', 'Mute sound');
+            soundBtn.querySelector('span').textContent = 'Mute Sound';
+          } else {
+            const mutedSrc = src.replace('mute=0', 'mute=1');
+            iframes[0].setAttribute('src', mutedSrc);
+            soundBtn.setAttribute('aria-label', 'Enable sound');
+            soundBtn.querySelector('span').textContent = 'Enable Sound';
+          }
+        });
+      }
+    })();
+
+    // Mindwave Assistant (front-end demo; no external AI API)
+    (function initMindwaveAssistant() {
+      const openBtn = document.getElementById('mindwaveBtn');
+      const closeBtn = document.getElementById('mindwaveCloseBtn');
+      const widget = document.getElementById('mindwaveWidget');
+      const messagesEl = document.getElementById('mindwaveMessages');
+      const form = document.getElementById('mindwaveForm');
+      const input = document.getElementById('mindwaveInput');
+      const quickButtons = document.querySelectorAll('.mindwaveQuick');
+
+      if (!openBtn || !closeBtn || !widget || !messagesEl || !form || !input) return;
+
+      function setOpen(isOpen) {
+        widget.classList.toggle('hidden', !isOpen);
+        openBtn.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen) {
+          setTimeout(() => {
+            input.focus();
+            // scroll to bottom
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+          }, 0);
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replaceAll('&', '&amp;')
+          .replaceAll('<', '<')
+          .replaceAll('>', '>')
+          .replaceAll('"', '"')
+          .replaceAll("'", '&#039;');
+      }
+
+
+      function addMessage(text, role) {
+        const safe = escapeHtml(text);
+        const bubble = document.createElement('div');
+        bubble.className = 'flex';
+
+        const inner = document.createElement('div');
+        inner.className = (role === 'user')
+          ? 'ml-auto max-w-[80%] rounded-2xl bg-deepBlue-900 text-white px-3 py-2 text-sm'
+          : 'max-w-[80%] rounded-2xl bg-slate-100 border border-slate-200 px-3 py-2 text-sm text-slate-800';
+
+        inner.innerHTML = safe;
+        bubble.appendChild(inner);
+
+        messagesEl.querySelector('.space-y-3')?.appendChild(bubble);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+      }
+
+      function buildWhatsappMessage({name, phone, emr, originalMessage}) {
+        const cleanedName = (name || '').trim();
+        const cleanedPhone = (phone || '').trim();
+        const cleanedEmr = (emr || '').trim();
+
+        const lines = [];
+        lines.push('Hello Dr. Usman Muhammad Bello. I want to make an appointment/inquiry.');
+        if (cleanedName) lines.push(`Full name: ${cleanedName}`);
+        if (cleanedPhone) lines.push(`Phone number: ${cleanedPhone}`);
+        if (cleanedEmr) lines.push(`EMR number: ${cleanedEmr}`);
+        if (originalMessage && String(originalMessage).trim()) lines.push(`Message: ${String(originalMessage).trim()}`);
+        lines.push('\nPlease confirm availability and next steps.');
+        return lines.join('\n');
+      }
+
+      const WHATSAPP_NUMBER = '08036893332';
+      const WHATSAPP_BASE = `https://wa.me/${WHATSAPP_NUMBER}`;
+
+      function openWhatsappWithText(text) {
+        const encoded = encodeURIComponent(text);
+        const url = `${WHATSAPP_BASE}?text=${encoded}`;
+        window.open(url, '_blank', 'noopener');
+      }
+
+      function replyFor(message) {
+        const m = String(message || '').toLowerCase();
+
+        const extractField = (regex) => {
+          const match = m.match(regex);
+          return match ? String(match[1] || '').trim() : '';
+        };
+
+        const wantsBook = /book|appointment|consultation|schedule|telemedicine|price|cost/i;
+        const wantsInquiry = /inquiry|enquir|ask|information|help/i;
+        const bookingFlow = wantsBook.test(m) || wantsInquiry.test(m);
+
+        const fullName = extractField(/(?:full name|name)\s*[:\-]?\s*([a-z\s\.]{3,})/i) || '';
+        const phone = extractField(/(?:phone|tel|whatsapp)\s*[:\-]?\s*([\+]?\d[\d\s\-]{7,})/i) || '';
+        const emr = extractField(/(?:emr)\s*[:\-]?\s*([a-z0-9\-]{3,})/i) || '';
+
+        const emergency = /severe|bleeding|can't breathe|cannot breathe|chest pain|faint|unconscious|vomiting blood|black stool|high fever|very sick|extreme/i;
+        if (emergency.test(m)) {
+          return "I’m sorry you’re dealing with this. If symptoms are severe or worsening, go to the nearest emergency hospital immediately. For quick guidance, use the WhatsApp button at the bottom right.";
+        }
+
+        if (bookingFlow) {
+          if (!fullName) return 'To book, please send: your FULL NAME.';
+          if (!phone) return 'Next, send your PHONE NUMBER (WhatsApp number).';
+          if (!emr) return 'Now send your EMR NUMBER.';
+
+          const composed = buildWhatsappMessage({
+            name: fullName,
+            phone,
+            emr,
+            originalMessage: message
+          });
+
+          // Open WhatsApp directly for the user.
+          openWhatsappWithText(composed);
+
+          return 'Opening WhatsApp with your booking details...';
+        }
+
+        const wantsLaparoscopy = /laparoscop|what is laparoscopy|keyhole/i;
+        const postOp = /post[- ]?op|after surgery|recovery|stitches|wound|pain after|drain/i;
+        const abdominalPain = /pain|abdominal|stomach|belly/i;
+        const gallbladder = /gallbladder|cholecyst/i;
+        const appendectomy = /append|appendix/i;
+        const hernia = /hernia/i;
+        const sleeveGastrectomy = /sleeve|gastrectomy/i;
+        const nissen = /nissen|fundoplication|fundoplicate|gerd|reflux/i;
+        const adhesiolysis = /adhesiolysis|adhesions|adhesion/i;
+        const wantsContact = /contact|phone|number|address|email|mail|location|reach you/i;
+
+        // (emergency handled above)
+
+
+        if (wantsLaparoscopy.test(m) || /services|procedures|list/i.test(m)) {
+          // Return a strict 1..7 list for clarity
+          return "Laparoscopic Surgery Services (choose one):\n\n1. Laparoscopic Cholecystectomy\n2. Laparoscopic Appendectomy\n3. Diagnostic Laparoscopic\n4. Laparoscopic Hernia Repair\n5. Laparoscopic Sleeve Gastrectomy\n6. Laparoscopic Nissen Fundoplication\n7. Laparoscopic Adhesiolysis\n\nReply with the number (1-7) and I’ll guide you to WhatsApp for pricing/booking.";
+        }
+
+
+        if (wantsContact.test(m)) {
+          return "Here are my contact details:\n\n• Phone/WhatsApp: 08036893332\n• Address: No 2 Dabino Avenue, Hotoro GRA, Kano\n• Email: afrimedics@gmail.com\n\nFor fastest response, use the WhatsApp button (bottom-right).";
+        }
+
+
+        if (postOp.test(m)) {
+          return "For post-op advice, share: (1) surgery type, (2) days since surgery, (3) current symptoms (pain, fever, wound discharge), and (4) any medications you’re taking. For urgent concerns, use WhatsApp right away.";
+        }
+
+        if (gallbladder.test(m)) {
+          return "Cholecystectomy is often considered for gallbladder issues. For an accurate plan/price, please message us on WhatsApp (bottom-right) with your symptoms and any ultrasound/scan results.";
+        }
+
+        if (appendectomy.test(m)) {
+          return "Appendectomy may be needed for appendicitis. For safe next steps, please message on WhatsApp with your symptoms, how long it’s been, and any lab/scan results.";
+        }
+
+        if (hernia.test(m)) {
+          return "For hernia concerns, the best next step is an in-person/telemedicine assessment to determine type and severity. Share your age, symptoms, and when it started. You can message on WhatsApp for booking.";
+        }
+
+        if (sleeveGastrectomy.test(m)) {
+          return "Laparoscopic sleeve gastrectomy is weight-loss surgery (sleeve resection). For planning and pricing, message on WhatsApp with: age, height/weight (or BMI), medical history, and any current diet/medications.";
+        }
+
+        if (nissen.test(m)) {
+          return "Laparoscopic Nissen fundoplication is anti-reflux surgery (often for GERD). For an accurate plan, message on WhatsApp with: your reflux symptoms (heartburn/regurgitation), how long it’s been, and any endoscopy/scan results.";
+        }
+
+        if (adhesiolysis.test(m)) {
+          return "Laparoscopic adhesiolysis is performed to release abdominal adhesions. For next steps, message on WhatsApp with your previous abdominal surgeries, where your pain is, and any CT/ultrasound findings.";
+        }
+
+
+        if (wantsBook.test(m)) {
+          return "To book, please send on WhatsApp: your name, phone number, the procedure you’re interested in, and a short symptom description (how long + severity). If you prefer, you can also use the Contact form on the page.";
+        }
+
+        if (abdominalPain.test(m)) {
+          return "Abdominal pain can have many causes. Please tell me: (1) where the pain is (right/left/center), (2) duration, (3) fever/vomiting/diarrhea if any, and (4) any test results. For urgent/severe symptoms, use WhatsApp immediately.";
+        }
+
+        return "Thanks. I can help you decide the next step. Tell me what you’re seeking (consultation/price/post-op advice) and describe your symptoms briefly. For booking/pricing, use the WhatsApp button.";
+      }
+
+      function addQuickSuggestions() {
+        const handlers = [
+          { selectorText: 'Book an appointment', template: 'I want a consultation / book an appointment.' },
+          { selectorText: 'What is laparoscopy?', template: 'What is laparoscopy?' },
+          { selectorText: 'Post-op advice', template: 'I need post-op advice.' },
+        ];
+
+        quickButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const val = btn.textContent.trim();
+            const mapped = handlers.find(h => h.selectorText === val)?.template || val;
+            input.value = mapped;
+            input.dispatchEvent(new Event('input'));
+            form.requestSubmit();
+          });
+        });
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
+
+        addMessage(text, 'user');
+        input.value = '';
+
+        // Simulate thinking delay
+        const thinking = document.createElement('div');
+        thinking.className = 'flex';
+        const inner = document.createElement('div');
+        inner.className = 'max-w-[80%] rounded-2xl bg-slate-100 border border-slate-200 px-3 py-2 text-sm text-slate-800';
+        inner.textContent = 'Mindwave is typing...';
+        thinking.appendChild(inner);
+        messagesEl.querySelector('.space-y-3')?.appendChild(thinking);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+
+        setTimeout(() => {
+          thinking.remove();
+          addMessage(replyFor(text), 'assistant');
+        }, 500);
+      });
+
+      openBtn.addEventListener('click', () => setOpen(true));
+      closeBtn.addEventListener('click', () => setOpen(false));
+
+      // close if user clicks outside widget
+      document.addEventListener('click', (e) => {
+        const target = e.target;
+        const isOpen = !widget.classList.contains('hidden');
+        if (!isOpen) return;
+        if (target === openBtn || target === closeBtn) return;
+        if (widget.contains(target)) return;
+        setOpen(false);
+      });
+
+      addQuickSuggestions();
+    })();
+
+
+    // Mobile menu toggle (open/close) - CRITICAL REQUIREMENT
+    const menuBtn = document.getElementById('menuBtn');
+    const menuPanel = document.getElementById('menuPanel');
+    if (menuBtn && menuPanel) {
+      menuBtn.addEventListener('click', () => {
+        const isHidden = menuPanel.classList.contains('hidden');
+        menuPanel.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+
+      menuPanel.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+          if (!menuPanel.classList.contains('hidden')) menuPanel.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Auto-rotate hero background images every 3 seconds
+    (function initHeroBackgroundRotator() {
+      const body = document.body;
+      if (!body) return;
+
+      const images = [
+        './image/1.jpeg',
+        './image/2.jpeg',
+        './image/3.jpeg',
+        './image/4.jpeg',
+      ];
+
+      let idx = 0;
+
+      function apply() {
+        body.style.backgroundImage = `url('${images[idx]}')`;
+        idx = (idx + 1) % images.length;
+      }
+
+      // ensure first image is shown (matches CSS)
+      apply();
+
+      setInterval(apply, 3000);
+    })();
+
+
+
+
+// Contact form validation (client-side)
+    const form = document.getElementById('contactForm');
+    const success = document.getElementById('formSuccess');
+
+    const fullName = document.getElementById('fullName');
+    const phone = document.getElementById('phone');
+    const message = document.getElementById('message');
+
+    const errName = document.getElementById('errName');
+    const errPhone = document.getElementById('errPhone');
+    const errMessage = document.getElementById('errMessage');
+
+    function show(el, yes) {
+      el.classList.toggle('hidden', !yes);
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const nameOk = fullName.value.trim().length >= 2;
+      const phoneOk = phone.value.trim().length >= 8;
+      const msgOk = message.value.trim().length >= 10;
+
+      show(errName, nameOk);
+      show(errPhone, phoneOk);
+      show(errMessage, msgOk);
+
+      if (!nameOk || !phoneOk || !msgOk) return;
+
+      success.classList.remove('hidden');
+      success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      form.reset();
+
+      setTimeout(() => {
+        success.classList.add('hidden');
+      }, 8000);
+    });
+  </script>
+</body>
+</html>

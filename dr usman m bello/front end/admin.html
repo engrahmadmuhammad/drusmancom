@@ -1,0 +1,1386 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Dr. Usman Muhammad Bello</title>
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts — luxury display + clean body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            deepBlue: { 900: '#0a1f44', 800: '#0e2a5a', 700: '#14367a' },
+            gold: { 300: '#f0d98c', 400: '#e6c665', 500: '#d4af37', 600: '#b8942c' },
+            tealAccent: { 500: '#14b8a6', 600: '#0d9488' }
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'Georgia', 'serif'],
+            sans: ['Poppins', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 10px 30px rgba(10, 31, 68, 0.12)',
+            luxury: '0 18px 50px rgba(10, 31, 68, 0.22)',
+            gold: '0 10px 30px rgba(212, 175, 55, 0.28)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+
+    /* Luxury ambient background */
+    .lux-bg {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.20), transparent 40%),
+        radial-gradient(circle at 88% 20%, rgba(10, 31, 68, 0.55), transparent 48%),
+        radial-gradient(circle at 50% 95%, rgba(20, 184, 166, 0.18), transparent 42%),
+        linear-gradient(160deg, #f4f1e8 0%, #eef2fa 45%, #e3e9f5 100%);
+    }
+
+    .lux-bg-dark {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.18), transparent 40%),
+        radial-gradient(circle at 88% 20%, rgba(14, 42, 90, 0.6), transparent 48%),
+        radial-gradient(circle at 50% 95%, rgba(20, 184, 166, 0.15), transparent 42%),
+        linear-gradient(160deg, #0a1f44 0%, #0e2a5a 50%, #123860 100%);
+    }
+
+    /* Gold gradient text */
+    .text-gold-gradient {
+      background: linear-gradient(120deg, #f5e08b, #d4af37 45%, #a8891f);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .gold-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.6), transparent);
+    }
+
+    /* Glass cards */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 22px;
+      box-shadow: 0 18px 50px rgba(10, 31, 68, 0.14);
+    }
+
+    .glass-dark {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Gold button */
+    .btn-gold {
+      background: linear-gradient(120deg, #f0d98c, #d4af37 50%, #b8942c);
+      color: #0a1f44;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.35);
+      transition: all 0.3s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.5);
+      filter: brightness(1.05);
+    }
+
+    /* Luxury inputs */
+    .input-lux {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      color: #0f172a;
+      transition: all 0.25s ease;
+      border-radius: 14px;
+    }
+    .input-lux:focus {
+      border-color: #d4af37;
+      box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.18);
+      outline: none;
+      background: #fff;
+    }
+    .input-lux::placeholder { color: #94a3b8; }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #d4af37, #b8942c);
+      border-radius: 99px;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .anim-in { animation: fadeInUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(120%) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-anim { animation: toastIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+    /* YouTube thumbnail preview */
+    .yt-thumb {
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, #0a1f44, #1e3a8a);
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+    .yt-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  </style>
+</head>
+
+<body class="min-h-screen text-slate-800">
+
+  <!-- ======================================== -->
+  <!--             LOGIN SECTION                 -->
+  <!-- ======================================== -->
+  <section id="loginSection" class="lux-bg-dark min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md anim-in">
+      <div class="glass-dark rounded-[28px] p-8 sm:p-10">
+        <!-- Brand -->
+        <div class="flex flex-col items-center text-center">
+          <div class="w-20 h-20 rounded-full overflow-hidden border-2 border-gold-400/60 shadow-[0_8px_30px_rgba(212,175,55,0.4)] bg-white">
+            <img src="./m bello.jpeg" alt="Dr. Usman M. Bello" class="w-full h-full object-cover" onerror="this.src='./admin/assets/images/m bello.jpeg'" />
+          </div>
+          <div class="mt-4 font-display text-2xl font-bold text-gold-gradient">Dr. Usman M. Bello</div>
+          <div class="mt-1 text-[11px] uppercase tracking-[0.25em] text-white/70 font-semibold">Admin Dashboard</div>
+        </div>
+
+        <div class="my-7 gold-divider"></div>
+
+        <p class="text-sm text-white/70 text-center">Sign in to manage your videos and website content.</p>
+
+        <form id="loginForm" class="mt-6 space-y-4" autocomplete="off" novalidate>
+          <div>
+            <label class="block text-sm font-semibold text-white/90" for="username">Username</label>
+            <input id="username" type="text" autocomplete="username" placeholder="admin"
+              class="mt-1.5 w-full rounded-2xl border border-white/15 bg-white/10 px-4 py-3.5 text-sm font-medium text-white placeholder-white/40 outline-none focus:ring-2 focus:ring-gold-400/40 focus:border-gold-400 transition" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-white/90" for="password">Password</label>
+            <input id="password" type="password" autocomplete="current-password" placeholder="password"
+              class="mt-1.5 w-full rounded-2xl border border-white/15 bg-white/10 px-4 py-3.5 text-sm font-medium text-white placeholder-white/40 outline-none focus:ring-2 focus:ring-gold-400/40 focus:border-gold-400 transition" />
+          </div>
+
+          <div id="loginError" class="hidden rounded-2xl border border-red-300 bg-red-50/90 px-4 py-3 text-sm font-medium text-red-700">
+            Invalid username or password.
+          </div>
+
+          <button type="submit"
+            class="btn-gold mt-2 w-full rounded-2xl px-6 py-3.5 font-bold text-sm tracking-wide transition">
+            Enter Dashboard
+          </button>
+
+          <div class="pt-1 text-center text-xs text-white/50">
+            Demo credentials: <span class="font-mono font-semibold text-white/80">admin / admin123</span>
+          </div>
+        </form>
+      </div>
+
+      <p class="text-center text-xs text-white/50 mt-5">© <span id="loginYear"></span> Mindwave Digital Concepts</p>
+    </div>
+  </section>
+
+  <!-- ======================================== -->
+  <!--           DASHBOARD SECTION               -->
+  <!-- ======================================== -->
+  <section id="dashboardSection" class="hidden lux-bg min-h-screen">
+
+    <!-- ===== Top Navbar ===== -->
+    <header class="sticky top-0 z-50 glass-dark border-b border-white/10">
+      <div class="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between gap-4 h-16">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-gold-400/60 shrink-0 bg-white">
+              <img src="./m bello.jpeg" alt="Logo" class="w-full h-full object-cover" onerror="this.src='./admin/assets/images/m bello.jpeg'" />
+            </div>
+            <div class="leading-tight min-w-0">
+              <div class="font-display font-semibold text-white truncate">Dr. Usman Muhammad Bello</div>
+              <div class="text-xs text-white/60">Admin Dashboard</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-white/80 text-xs font-medium">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span id="sessionName">Admin</span>
+            </span>
+
+            <a href="./index.html" target="_blank" class="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-white/10 border border-white/15 text-white text-sm font-semibold hover:bg-white/20 transition">
+              View Site
+            </a>
+            <a href="./videos.html" target="_blank" class="hidden md:inline-flex items-center justify-center px-4 py-2 rounded-xl bg-white/10 border border-white/15 text-white text-sm font-semibold hover:bg-white/20 transition">
+              Video Gallery
+            </a>
+            <button id="logoutBtn" type="button" class="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-gradient-to-r from-red-500 to-red-600 text-white text-sm font-semibold hover:brightness-110 transition shadow-lg">
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+      <!-- ===== Page Heading ===== -->
+      <div class="flex items-end justify-between gap-4 flex-wrap anim-in mb-8">
+        <div>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold text-deepBlue-900">Dashboard</h1>
+          <p class="mt-1.5 text-sm text-slate-600">Manage your video uploads, links and website content — all in one luxury control center.</p>
+        </div>
+        <div class="flex items-center gap-3 flex-wrap">
+          <button id="exportBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm font-semibold text-slate-700 shadow-sm transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+            Export JSON
+          </button>
+          <button id="importBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm font-semibold text-slate-700 shadow-sm transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+            Import JSON
+          </button>
+        </div>
+      </div>
+
+      <!-- ======================================== -->
+      <!--         TWO-COLUMN DASHBOARD GRID         -->
+      <!-- ======================================== -->
+      <div class="grid xl:grid-cols-5 gap-6 items-start">
+
+        <!-- ======================================== -->
+        <!--   LEFT COLUMN (3/5) — VIDEO UPLOAD/LINK  -->
+        <!-- ======================================== -->
+        <div class="xl:col-span-3 space-y-6">
+
+          <!-- Video Stats -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 anim-in">
+            <div class="glass-card p-4 sm:p-5">
+              <div class="flex items-center justify-between">
+                <div class="text-2xl font-display font-bold text-deepBlue-900" id="statTotal">0</div>
+                <div class="w-9 h-9 rounded-xl bg-deepBlue-900/10 flex items-center justify-center text-deepBlue-800">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                </div>
+              </div>
+              <div class="mt-1.5 text-xs font-semibold text-slate-500 uppercase tracking-wide">Total Videos</div>
+            </div>
+
+            <div class="glass-card p-4 sm:p-5">
+              <div class="flex items-center justify-between">
+                <div class="text-2xl font-display font-bold text-tealAccent-600" id="statFeatured">0</div>
+                <div class="w-9 h-9 rounded-xl bg-tealAccent-500/10 flex items-center justify-center text-tealAccent-600">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.196-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" /></svg>
+                </div>
+              </div>
+              <div class="mt-1.5 text-xs font-semibold text-slate-500 uppercase tracking-wide">Featured</div>
+            </div>
+
+            <div class="glass-card p-4 sm:p-5">
+              <div class="flex items-center justify-between">
+                <div class="text-2xl font-display font-bold text-gold-500" id="statDrafts">0</div>
+                <div class="w-9 h-9 rounded-xl bg-gold-400/10 flex items-center justify-center text-gold-500">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                </div>
+              </div>
+              <div class="mt-1.5 text-xs font-semibold text-slate-500 uppercase tracking-wide">Not Featured</div>
+            </div>
+
+            <div class="glass-card p-4 sm:p-5">
+              <div class="flex items-center justify-between">
+                <div class="text-2xl font-display font-bold text-deepBlue-700" id="statLinks">0</div>
+                <div class="w-9 h-9 rounded-xl bg-gold-400/10 flex items-center justify-center text-gold-600">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 010 5.656l-3.414 3.414a4 4 0 01-5.656-5.656l1.707-1.707m12.728 0l1.707-1.707a4 4 0 00-5.656-5.656l-3.414 3.414a4 4 0 000 5.656" /></svg>
+                </div>
+              </div>
+              <div class="mt-1.5 text-xs font-semibold text-slate-500 uppercase tracking-wide">YouTube Links</div>
+            </div>
+          </div>
+
+          <!-- Video Manager Card -->
+          <div class="glass-card anim-in">
+            <div class="p-6 sm:p-7">
+              <div class="flex items-start justify-between gap-4 flex-wrap">
+                <div>
+                  <h2 class="font-display text-xl font-bold text-deepBlue-900">Video Upload & Links</h2>
+                  <p class="mt-1 text-sm text-slate-600">Add YouTube videos that appear on your public pages (videos.html & index.html).</p>
+                </div>
+
+                <div class="flex items-center gap-3">
+                  <label class="text-sm font-medium text-slate-700" for="featuredOnly">Show</label>
+                  <select id="featuredOnly" class="input-lux px-3 py-2 text-sm outline-none">
+                    <option value="all" selected>All</option>
+                    <option value="featured">Featured only</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Video table -->
+              <div class="mt-5 overflow-x-auto">
+                <table class="min-w-full text-sm">
+                  <thead>
+                    <tr class="text-left border-b border-slate-200">
+                      <th class="py-2.5 pr-2 text-slate-500 font-semibold">#</th>
+                      <th class="py-2.5 pr-2 text-slate-500 font-semibold">Preview</th>
+                      <th class="py-2.5 pr-2 text-slate-500 font-semibold">Title</th>
+                      <th class="py-2.5 pr-2 text-slate-500 font-semibold">YouTube URL/ID</th>
+                      <th class="py-2.5 pr-2 text-slate-500 font-semibold">Duration</th>
+                      <th class="py-2.5 pr-2 text-slate-500 font-semibold">Featured</th>
+                      <th class="py-2.5 pr-2 text-slate-500 font-semibold">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="videosTbody" class="divide-y divide-slate-100">
+                    <!-- rows injected by JS -->
+                  </tbody>
+                </table>
+
+                <div id="videosEmpty" class="hidden py-10 text-center">
+                  <div class="text-4xl mb-3">🎬</div>
+                  <p class="text-sm text-slate-500">No videos found. Add one below.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Add / Edit Video Form -->
+          <div class="glass-card anim-in">
+            <div class="p-6 sm:p-7">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gold-400/15 flex items-center justify-center text-gold-500">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+                </div>
+                <div>
+                  <h2 class="font-display text-xl font-bold text-deepBlue-900"><span id="formHeading">Add New Video</span></h2>
+                  <p class="mt-0.5 text-sm text-slate-600">Paste a YouTube URL or video ID to attach the link.</p>
+                </div>
+              </div>
+
+              <form id="videoForm" class="mt-5 space-y-4">
+                <input type="hidden" id="videoId" />
+
+                <!-- Live thumbnail preview -->
+                <div class="grid sm:grid-cols-5 gap-4">
+                  <div class="sm:col-span-3">
+                    <label class="block text-sm font-semibold text-slate-700" for="videoTitle">Title</label>
+                    <input id="videoTitle" class="input-lux mt-1.5 w-full px-4 py-3 text-sm" placeholder="e.g. Laparoscopic Cholecystectomy" required />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="block text-sm font-semibold text-slate-700" for="videoDuration">Duration (optional)</label>
+                    <input id="videoDuration" class="input-lux mt-1.5 w-full px-4 py-3 text-sm" placeholder="e.g. 12 min" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700" for="videoSubtitle">Subtitle (optional)</label>
+                  <input id="videoSubtitle" class="input-lux mt-1.5 w-full px-4 py-3 text-sm" placeholder="Short description" />
+                </div>
+
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700" for="videoYoutubeUrl">YouTube URL or ID</label>
+                  <input id="videoYoutubeUrl" class="input-lux mt-1.5 w-full px-4 py-3 text-sm font-mono" placeholder="https://www.youtube.com/watch?v=..." required />
+                  <p class="mt-1.5 text-xs text-slate-500">You can paste a full URL or only the video ID.</p>
+                </div>
+
+                <!-- Thumbnail preview -->
+                <div id="thumbPreviewWrap" class="hidden">
+                  <label class="block text-sm font-semibold text-slate-700 mb-1.5">Live Preview</label>
+                  <div class="flex items-center gap-4 flex-wrap">
+                    <div class="yt-thumb w-56">
+                      <img id="thumbPreviewImg" src="" alt="YouTube thumbnail preview" />
+                    </div>
+                    <div class="text-sm text-slate-600">
+                      <div class="font-semibold text-slate-800" id="thumbTitle">—</div>
+                      <div class="text-xs text-slate-500 mt-1">YouTube ID: <span class="font-mono" id="thumbYtId">—</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-3 gap-4">
+                  <div>
+                    <label class="block text-sm font-semibold text-slate-700" for="videoFeatured">Featured</label>
+                    <select id="videoFeatured" class="input-lux mt-1.5 w-full px-3 py-3 text-sm outline-none">
+                      <option value="false" selected>No</option>
+                      <option value="true">Yes</option>
+                    </select>
+                  </div>
+                  <div class="sm:col-span-2 flex items-end gap-3">
+                    <button id="saveVideoBtn" type="submit" class="btn-gold inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" /></svg>
+                      <span id="saveLabel">Add Video</span>
+                    </button>
+                    <button id="cancelEditBtn" type="button" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+                      Clear
+                    </button>
+                  </div>
+                </div>
+
+                <div id="videoFormError" class="hidden rounded-2xl border border-red-200 bg-red-50 p-3 text-sm text-red-700"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================== -->
+        <!-- RIGHT COLUMN (2/5) — MANAGE WEBSITE       -->
+        <!-- ======================================== -->
+        <div class="xl:col-span-2 space-y-6">
+
+          <!-- Quick Links -->
+          <div class="glass-card anim-in">
+            <div class="p-6 sm:p-7">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-deepBlue-900/10 flex items-center justify-center text-deepBlue-800">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                </div>
+                <h2 class="font-display text-xl font-bold text-deepBlue-900">Quick Links</h2>
+              </div>
+
+              <div class="mt-5 grid grid-cols-2 gap-3">
+                <a href="./index.html" target="_blank" class="group rounded-2xl border border-slate-200 bg-white p-4 hover:border-gold-400 hover:shadow-gold transition">
+                  <div class="text-2xl">🏠</div>
+                  <div class="mt-2 font-semibold text-sm text-deepBlue-900">Home Page</div>
+                  <div class="text-xs text-slate-500">Open live site</div>
+                </a>
+                <a href="./videos.html" target="_blank" class="group rounded-2xl border border-slate-200 bg-white p-4 hover:border-gold-400 hover:shadow-gold transition">
+                  <div class="text-2xl">🎬</div>
+                  <div class="mt-2 font-semibold text-sm text-deepBlue-900">Video Gallery</div>
+                  <div class="text-xs text-slate-500">Open gallery</div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Site Settings -->
+          <div class="glass-card anim-in">
+            <div class="p-6 sm:p-7">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-tealAccent-500/10 flex items-center justify-center text-tealAccent-600">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                </div>
+                <div>
+                  <h2 class="font-display text-xl font-bold text-deepBlue-900">Manage Website</h2>
+                  <p class="mt-0.5 text-sm text-slate-600">Site identity & contact details.</p>
+                </div>
+              </div>
+
+              <form id="settingsForm" class="mt-5 space-y-4">
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700" for="siteName">Site Name</label>
+                  <input id="siteName" class="input-lux mt-1.5 w-full px-4 py-3 text-sm" placeholder="Dr. Usman Muhammad Bello" />
+                </div>
+
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700" for="siteTagline">Tagline / Subtitle</label>
+                  <input id="siteTagline" class="input-lux mt-1.5 w-full px-4 py-3 text-sm" placeholder="Laparoscopic Surgery Consultant" />
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm font-semibold text-slate-700" for="siteEmail">Email</label>
+                    <input id="siteEmail" type="email" class="input-lux mt-1.5 w-full px-4 py-3 text-sm" placeholder="afrimedics@gmail.com" />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-semibold text-slate-700" for="sitePhone">Phone</label>
+                    <input id="sitePhone" class="input-lux mt-1.5 w-full px-4 py-3 text-sm" placeholder="+234 803 689 3332" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700" for="siteWhatsapp">WhatsApp Number</label>
+                  <input id="siteWhatsapp" class="input-lux mt-1.5 w-full px-4 py-3 text-sm" placeholder="08036893332" />
+                </div>
+
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700" for="siteAddress">Address</label>
+                  <input id="siteAddress" class="input-lux mt-1.5 w-full px-4 py-3 text-sm" placeholder="No 2 Dabino Avenue, Hotoro GRA, Kano" />
+                </div>
+
+                <button type="submit" class="btn-gold w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                  Save Website Settings
+                </button>
+                <div id="settingsSuccess" class="hidden rounded-2xl border border-emerald-200 bg-emerald-50 p-3 text-sm font-medium text-emerald-700">
+                  Website settings saved successfully.
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Pricing Packages -->
+          <div class="glass-card anim-in">
+            <div class="p-6 sm:p-7">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-gold-400/15 flex items-center justify-center text-gold-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                  </div>
+                  <div>
+                    <h2 class="font-display text-xl font-bold text-deepBlue-900">Pricing Packages</h2>
+                    <p class="mt-0.5 text-sm text-slate-600">Consultation & surgery pricing shown on the site.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Packages list -->
+              <div id="packagesList" class="mt-5 space-y-3">
+                <!-- injected by JS -->
+              </div>
+
+              <!-- Add package form -->
+              <form id="packageForm" class="mt-6 border-t border-slate-200 pt-5 space-y-4">
+                <input type="hidden" id="pkgId" />
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm font-semibold text-slate-700" for="pkgName">Package Name</label>
+                    <input id="pkgName" class="input-lux mt-1.5 w-full px-4 py-3 text-sm" placeholder="e.g. Basic Consultation" required />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-semibold text-slate-700" for="pkgPrice">Price</label>
+                    <input id="pkgPrice" type="number" class="input-lux mt-1.5 w-full px-4 py-3 text-sm" placeholder="25000" required />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700" for="pkgFeatures">Features (comma separated)</label>
+                  <input id="pkgFeatures" class="input-lux mt-1.5 w-full px-4 py-3 text-sm" placeholder="History & examination, Review of results, Follow-up" />
+                </div>
+
+                <div class="flex items-end gap-3">
+                  <button type="submit" class="btn-gold inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm">
+                    <span id="pkgSaveLabel">Add Package</span>
+                  </button>
+                  <button id="pkgCancelBtn" type="button" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+                    Clear
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="mt-10 pb-6 text-center text-xs text-slate-500">
+        <div class="gold-divider mb-5"></div>
+        © <span id="year"></span> Mindwave Digital Concepts — Dr. Usman Muhammad Bello Admin Dashboard
+      </footer>
+    </div>
+
+    <!-- Hidden import input -->
+    <input id="importFile" type="file" accept="application/json" class="hidden" />
+  </section>
+
+  <!-- ======================================== -->
+  <!--            TOAST NOTIFICATIONS            -->
+  <!-- ======================================== -->
+  <!-- Fixed container for toast notifications (populated by showToast()). -->
+  <div id="toastWrap" class="fixed bottom-5 right-5 z-[9999] flex flex-col gap-3 items-end" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- ======================================== -->
+  <!--                 SCRIPTS                   -->
+  <!-- ======================================== -->
+  <script>
+    'use strict';
+
+    /* ---------- Storage Keys ---------- */
+    const SESSION_KEY = 'admin_session_v1';
+    const VIDEOS_KEY = 'drb_videos_data';
+    const SETTINGS_KEY = 'drb_admin_settings';
+    const PACKAGES_KEY = 'drb_admin_packages';
+
+    /* ---------- Session ---------- */
+    function getSession() {
+      try {
+        const raw = sessionStorage.getItem(SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch { return null; }
+    }
+    function setSession(payload) {
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(payload));
+    }
+    function clearSession() {
+      sessionStorage.removeItem(SESSION_KEY);
+    }
+
+    /* ---------- Helpers ---------- */
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '<')
+        .replaceAll('>', '>')
+        .replaceAll('"', '"')
+        .replaceAll("'", '&#039;');
+    }
+
+    function setLoginError(show, text) {
+      const el = document.getElementById('loginError');
+      if (!el) return;
+      if (!show) {
+        el.classList.add('hidden');
+        el.textContent = 'Invalid username or password.';
+        return;
+      }
+      el.classList.remove('hidden');
+      if (text) el.textContent = text;
+    }
+
+    /* ---------- YouTube ID extraction ---------- */
+    function extractYouTubeId(urlOrId) {
+      const s = String(urlOrId || '').trim();
+      if (!s) return '';
+      if (/^[a-zA-Z0-9_-]{6,}$/.test(s) && !s.includes('http')) return s;
+      let m = s.match(/[?&]v=([a-zA-Z0-9_-]{6,})/);
+      if (m) return m[1];
+      m = s.match(/youtu\.be\/([a-zA-Z0-9_-]{6,})/);
+      if (m) return m[1];
+      m = s.match(/\/embed\/([a-zA-Z0-9_-]{6,})/);
+      if (m) return m[1];
+      m = s.match(/\/shorts\/([a-zA-Z0-9_-]{6,})/);
+      if (m) return m[1];
+      m = s.match(/\/live\/([a-zA-Z0-9_-]{6,})/);
+      if (m) return m[1];
+      return '';
+    }
+
+    /* ---------- Default Data ---------- */
+    function getDefaultVideos() {
+      return [
+        { id: 1, title: 'Laparoscopic Cholecystectomy', subtitle: 'Gallbladder removal procedure', youtube_url: 'https://www.youtube.com/watch?v=MLms3yBRsgc', duration: '12 min', featured: true, created_at: new Date().toISOString() },
+        { id: 2, title: 'Laparoscopic Appendectomy', subtitle: 'Appendix removal via laparoscopy', youtube_url: 'https://www.youtube.com/watch?v=VB4y9Da6bLY', duration: '10 min', featured: true, created_at: new Date().toISOString() },
+        { id: 3, title: 'Diagnostic Laparoscopy', subtitle: 'Examination & assessment', youtube_url: 'https://www.youtube.com/watch?v=35HiyJpH11U', duration: '8 min', featured: true, created_at: new Date().toISOString() },
+        { id: 4, title: 'Laparoscopic Hernia Repair', subtitle: 'Hernia repair via minimally invasive approach', youtube_url: 'https://www.youtube.com/watch?v=eJ3KEZ0mz1k', duration: '14 min', featured: true, created_at: new Date().toISOString() },
+        { id: 5, title: 'Laparoscopic Sleeve Gastrectomy', subtitle: 'Weight-loss surgery (sleeve resection)', youtube_url: 'https://www.youtube.com/watch?v=35HiyJpH11U', duration: '18 min', featured: true, created_at: new Date().toISOString() },
+        { id: 6, title: 'Laparoscopic Nissen Fundoplication', subtitle: 'Anti-reflux surgery (GERD)', youtube_url: 'https://www.youtube.com/watch?v=YrYhhtW4tjk', duration: '16 min', featured: true, created_at: new Date().toISOString() }
+      ];
+    }
+
+    function getDefaultSettings() {
+      return {
+        siteName: 'Dr. Usman Muhammad Bello',
+        siteTagline: 'Laparoscopic Surgery Consultant',
+        siteEmail: 'afrimedics@gmail.com',
+        sitePhone: '+234 803 689 3332',
+        siteWhatsapp: '08036893332',
+        siteAddress: 'No 2 Dabino Avenue, Hotoro GRA, Kano'
+      };
+    }
+
+    function getDefaultPackages() {
+      return [
+        { id: 1, name: 'Basic Consultation', price: 25000, currency: '₦', featured: true, features: ['History & physical examination', 'Review of test results', 'Pre-operative discussion', 'Follow-up advice'] },
+        { id: 2, name: 'Surgical Package', price: 350000, currency: '₦', featured: true, features: ['Full surgical assessment', 'Laparoscopic procedure', 'In-patient care (3 days)', 'Surgeon follow-up (2 visits)'] },
+        { id: 3, name: 'Telemedicine Plan', price: 15000, currency: '₦', featured: false, features: ['Video consultation (30 min)', 'Prescription & referral notes', 'WhatsApp support', 'Priority booking'] }
+      ];
+    }
+
+    /* ---------- Storage Read/Write ---------- */
+    function readLS(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        const val = JSON.parse(raw);
+        return val === null || val === undefined ? fallback : val;
+      } catch { return fallback; }
+    }
+    function writeLS(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    function getVideos() {
+      let list = readLS(VIDEOS_KEY, null);
+      if (!list || !Array.isArray(list) || list.length === 0) {
+        list = getDefaultVideos();
+        writeLS(VIDEOS_KEY, list);
+      }
+      return list;
+    }
+    function saveVideos(videos) { writeLS(VIDEOS_KEY, videos); }
+
+    function getSettings() {
+      const current = readLS(SETTINGS_KEY, null);
+      if (!current) {
+        const d = getDefaultSettings();
+        writeLS(SETTINGS_KEY, d);
+        return d;
+      }
+      return { ...getDefaultSettings(), ...current };
+    }
+    function saveSettings(patch) {
+      const next = { ...getSettings(), ...patch };
+      writeLS(SETTINGS_KEY, next);
+      return next;
+    }
+
+    function getPackages() {
+      let list = readLS(PACKAGES_KEY, null);
+      if (!list || !Array.isArray(list) || list.length === 0) {
+        list = getDefaultPackages();
+        writeLS(PACKAGES_KEY, list);
+      }
+      return list;
+    }
+    function savePackages(list) { writeLS(PACKAGES_KEY, list); }
+
+    function getNextId(list) {
+      return list.reduce((max, item) => Math.max(max, item.id || 0), 0) + 1;
+    }
+
+    /* ---------- Toast notifications ---------- */
+    function showToast(message, type) {
+      const wrap = document.getElementById('toastWrap');
+      if (!wrap) return;
+      const colors = type === 'success'
+        ? 'border-emerald-200 bg-white text-emerald-700'
+        : type === 'error'
+          ? 'border-red-200 bg-white text-red-700'
+          : 'border-slate-200 bg-white text-slate-700';
+      const icon = type === 'success' ? '✓' : type === 'error' ? '✕' : 'ℹ';
+      const el = document.createElement('div');
+      el.className = 'toast-anim flex items-center gap-3 rounded-2xl border px-4 py-3 shadow-luxury ' + colors;
+      el.innerHTML = '<div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold shrink-0 ' +
+        (type === 'success' ? 'bg-emerald-100' : type === 'error' ? 'bg-red-100' : 'bg-slate-100') + '">' + icon + '</div>' +
+        '<div class="text-sm font-medium">' + escapeHtml(message) + '</div>';
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(120%)';
+        setTimeout(() => el.remove(), 400);
+      }, 3200);
+    }
+
+    /* ---------- Auth UI ---------- */
+    function initAuthUI() {
+      const loginSection = document.getElementById('loginSection');
+      const dashboardSection = document.getElementById('dashboardSection');
+      const session = getSession();
+      const isAuthed = Boolean(session && session.authed);
+
+      if (loginSection) loginSection.classList.toggle('hidden', isAuthed);
+      if (dashboardSection) dashboardSection.classList.toggle('hidden', !isAuthed);
+
+      if (isAuthed) {
+        const sessionName = document.getElementById('sessionName');
+        if (sessionName) sessionName.textContent = (session && session.name) || 'Admin';
+        loadAndRender();
+        loadSettingsForm();
+        renderPackages();
+      }
+    }
+
+    function guardSessionVisibility() {
+      document.addEventListener('visibilitychange', () => {
+        const loginSection = document.getElementById('loginSection');
+        const dashboardSection = document.getElementById('dashboardSection');
+        if (!loginSection || !dashboardSection) return;
+
+        const session = getSession();
+        const isAuthed = Boolean(session && session.authed);
+        loginSection.classList.toggle('hidden', isAuthed);
+        dashboardSection.classList.toggle('hidden', !isAuthed);
+
+        if (!isAuthed) {
+          const videosTbody = document.getElementById('videosTbody');
+          const videosEmpty = document.getElementById('videosEmpty');
+          if (videosTbody) videosTbody.innerHTML = '';
+          if (videosEmpty) videosEmpty.classList.remove('hidden');
+        } else {
+          loadAndRender();
+          loadSettingsForm();
+          renderPackages();
+        }
+      });
+    }
+
+    /* ========================================
+       VIDEO MANAGEMENT (Left Column)
+       ======================================== */
+    let editingId = null;
+
+    const videosTbody = document.getElementById('videosTbody');
+    const videosEmpty = document.getElementById('videosEmpty');
+    const featuredOnlySelect = document.getElementById('featuredOnly');
+
+    const videoForm = document.getElementById('videoForm');
+    const videoIdEl = document.getElementById('videoId');
+    const videoTitleEl = document.getElementById('videoTitle');
+    const videoSubtitleEl = document.getElementById('videoSubtitle');
+    const videoYoutubeUrlEl = document.getElementById('videoYoutubeUrl');
+    const videoDurationEl = document.getElementById('videoDuration');
+    const videoFeaturedEl = document.getElementById('videoFeatured');
+    const saveLabel = document.getElementById('saveLabel');
+    const formHeading = document.getElementById('formHeading');
+    const videoFormError = document.getElementById('videoFormError');
+
+    function getVisibleVideos(videos) {
+      const filter = featuredOnlySelect ? featuredOnlySelect.value : 'all';
+      if (filter === 'featured') return videos.filter(v => Boolean(v.featured));
+      return videos;
+    }
+
+    function updateVideoStats(videos) {
+      const total = videos.length;
+      const featured = videos.filter(v => Boolean(v.featured)).length;
+      const elTotal = document.getElementById('statTotal');
+      const elFeatured = document.getElementById('statFeatured');
+      const elDrafts = document.getElementById('statDrafts');
+      const elLinks = document.getElementById('statLinks');
+      if (elTotal) elTotal.textContent = total;
+      if (elFeatured) elFeatured.textContent = featured;
+      if (elDrafts) elDrafts.textContent = total - featured;
+      if (elLinks) elLinks.textContent = videos.filter(v => Boolean(v.youtube_url || v.youtubeUrl)).length;
+    }
+
+    function rowHtml(video, index) {
+      const title = escapeHtml(video.title || '');
+      const subtitle = escapeHtml(video.subtitle || '');
+      const duration = escapeHtml(video.duration || '—');
+      const ytid = extractYouTubeId(video.youtube_url || video.youtubeUrl || '');
+      const ytText = escapeHtml(video.youtube_url || video.youtubeUrl || ytid || '');
+      const featured = Boolean(video.featured);
+      const thumb = ytid ? ('https://img.youtube.com/vi/' + ytid + '/mqdefault.jpg') : '';
+
+      return `
+        <tr>
+          <td class="py-3 pr-2 text-slate-500 font-semibold">${index + 1}</td>
+          <td class="py-3 pr-2">
+            ${thumb ? `
+              <div class="w-24 rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
+                <img src="${thumb}" alt="${title} thumbnail" class="w-full aspect-video object-cover" loading="lazy" onerror="this.parentElement.innerHTML='<div class="w-full aspect-video flex items-center justify-center text-slate-400">🎬</div>'" />
+              </div>
+            ` : '<div class="w-24 h-14 rounded-lg bg-slate-100 flex items-center justify-center text-slate-400">🎬</div>'}
+          </td>
+          <td class="py-3 pr-2">
+            <div class="font-semibold text-slate-900">${title}</div>
+            ${subtitle ? `<div class="text-xs text-slate-500 mt-1">${subtitle}</div>` : ''}
+          </td>
+          <td class="py-3 pr-2">
+            <div class="text-xs text-slate-700 break-all max-w-[180px]">${ytText}</div>
+            ${ytid ? `<div class="text-[11px] text-slate-500 mt-1">ID: ${escapeHtml(ytid)}</div>` : ''}
+          </td>
+          <td class="py-3 pr-2 text-sm text-slate-700">${duration}</td>
+          <td class="py-3 pr-2">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold ${featured ? 'bg-tealAccent-500/10 text-tealAccent-700 border border-tealAccent-500/25' : 'bg-slate-100 text-slate-600 border border-slate-200'}">
+              ${featured ? 'Featured' : 'No'}
+            </span>
+          </td>
+          <td class="py-3 pr-2">
+            <div class="flex items-center gap-2">
+              <button type="button" data-action="edit" data-id="${escapeHtml(video.id)}" class="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-gold-400 hover:text-deepBlue-900 text-slate-700 text-sm font-semibold transition">Edit</button>
+              <button type="button" data-action="delete" data-id="${escapeHtml(video.id)}" class="px-3 py-2 rounded-xl bg-red-600 text-white hover:bg-red-700 text-sm font-semibold transition">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }
+
+    function setFormError(msg) {
+      if (!videoFormError) return;
+      if (!msg) {
+        videoFormError.classList.add('hidden');
+        videoFormError.textContent = '';
+        return;
+      }
+      videoFormError.classList.remove('hidden');
+      videoFormError.textContent = msg;
+    }
+
+    function updateThumbPreview() {
+      const wrap = document.getElementById('thumbPreviewWrap');
+      const img = document.getElementById('thumbPreviewImg');
+      const title = document.getElementById('thumbTitle');
+      const ytId = document.getElementById('thumbYtId');
+      const ytid = extractYouTubeId(videoYoutubeUrlEl.value);
+      const videoTitle = (videoTitleEl.value || '').trim();
+
+      if (!wrap || !img || !title || !ytId) return;
+
+      if (!ytid) {
+        wrap.classList.add('hidden');
+        return;
+      }
+      wrap.classList.remove('hidden');
+      img.src = 'https://img.youtube.com/vi/' + ytid + '/mqdefault.jpg';
+      img.onerror = () => { img.style.display = 'none'; };
+      title.textContent = videoTitle || 'Untitled Video';
+      ytId.textContent = ytid;
+    }
+
+    function clearForm() {
+      editingId = null;
+      videoIdEl.value = '';
+      videoTitleEl.value = '';
+      videoSubtitleEl.value = '';
+      videoYoutubeUrlEl.value = '';
+      videoDurationEl.value = '';
+      videoFeaturedEl.value = 'false';
+      saveLabel.textContent = 'Add Video';
+      if (formHeading) formHeading.textContent = 'Add New Video';
+      setFormError('');
+      const wrap = document.getElementById('thumbPreviewWrap');
+      if (wrap) wrap.classList.add('hidden');
+    }
+
+    function fillForm(video) {
+      editingId = video.id;
+      videoIdEl.value = video.id;
+      videoTitleEl.value = video.title || '';
+      videoSubtitleEl.value = video.subtitle || '';
+      videoYoutubeUrlEl.value = video.youtube_url || video.youtubeUrl || '';
+      videoDurationEl.value = video.duration || '';
+      videoFeaturedEl.value = String(Boolean(video.featured));
+      saveLabel.textContent = 'Save Changes';
+      if (formHeading) formHeading.textContent = 'Edit Video';
+      setFormError('');
+      updateThumbPreview();
+      videoTitleEl.focus();
+    }
+
+    function loadAndRender() {
+      try {
+        const videos = getVideos();
+        updateVideoStats(videos);
+        const visible = getVisibleVideos(videos);
+
+        if (!visible.length) {
+          videosTbody.innerHTML = '';
+          videosEmpty.classList.remove('hidden');
+          return;
+        }
+
+        videosEmpty.classList.add('hidden');
+        videosTbody.innerHTML = visible.map((v, i) => rowHtml(v, i)).join('');
+
+        videosTbody.querySelectorAll('button[data-action]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const action = btn.getAttribute('data-action');
+            const id = btn.getAttribute('data-id');
+
+            if (action === 'edit') {
+              const allVideos = getVideos();
+              const video = allVideos.find(x => String(x.id) === String(id));
+              if (video) fillForm(video);
+              return;
+            }
+
+            if (action === 'delete') {
+              const allVideos = getVideos();
+              const video = allVideos.find(x => String(x.id) === String(id));
+              if (!video) return;
+
+              const ok = confirm('Delete video "' + (video.title || '') + '"?');
+              if (!ok) return;
+
+              const updated = allVideos.filter(x => String(x.id) !== String(id));
+              saveVideos(updated);
+              clearForm();
+              loadAndRender();
+              showToast('Video deleted successfully.', 'success');
+            }
+          });
+        });
+      } catch (e) {
+        setFormError(String(e && e.message ? e.message : e));
+        console.error(e);
+      }
+    }
+
+    function validateForm() {
+      const title = (videoTitleEl.value || '').trim();
+      const youtubeUrl = (videoYoutubeUrlEl.value || '').trim();
+
+      if (title.length < 2) return 'Title is required.';
+      if (youtubeUrl.length < 6) return 'YouTube URL/ID is required.';
+
+      const id = extractYouTubeId(youtubeUrl);
+      if (!id) return 'Could not extract a valid YouTube video ID from the given URL/ID.';
+
+      return '';
+    }
+
+    videoForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const err = validateForm();
+      if (err) {
+        setFormError(err);
+        return;
+      }
+
+      try {
+        const videos = getVideos();
+
+        const payload = {
+          title: (videoTitleEl.value || '').trim(),
+          subtitle: (videoSubtitleEl.value || '').trim(),
+          youtube_url: (videoYoutubeUrlEl.value || '').trim(),
+          duration: (videoDurationEl.value || '').trim(),
+          featured: String(videoFeaturedEl.value) === 'true'
+        };
+
+        if (editingId) {
+          const idx = videos.findIndex(v => v.id === editingId);
+          if (idx !== -1) {
+            videos[idx] = { ...videos[idx], ...payload };
+          }
+          showToast('Video updated successfully.', 'success');
+        } else {
+          payload.id = getNextId(videos);
+          payload.created_at = new Date().toISOString();
+          videos.push(payload);
+          showToast('Video added successfully.', 'success');
+        }
+
+        saveVideos(videos);
+        clearForm();
+        loadAndRender();
+      } catch (e2) {
+        setFormError(String(e2 && e2.message ? e2.message : e2));
+      }
+    });
+
+    if (featuredOnlySelect) {
+      featuredOnlySelect.addEventListener('change', () => loadAndRender());
+    }
+    if (videoYoutubeUrlEl) {
+      videoYoutubeUrlEl.addEventListener('input', updateThumbPreview);
+    }
+    if (videoTitleEl) {
+      videoTitleEl.addEventListener('input', updateThumbPreview);
+    }
+    document.getElementById('cancelEditBtn').addEventListener('click', () => clearForm());
+
+    /* ========================================
+       SETTINGS MANAGEMENT (Right Column)
+       ======================================== */
+    const settingsForm = document.getElementById('settingsForm');
+    const siteNameEl = document.getElementById('siteName');
+    const siteTaglineEl = document.getElementById('siteTagline');
+    const siteEmailEl = document.getElementById('siteEmail');
+    const sitePhoneEl = document.getElementById('sitePhone');
+    const siteWhatsappEl = document.getElementById('siteWhatsapp');
+    const siteAddressEl = document.getElementById('siteAddress');
+
+    function loadSettingsForm() {
+      const settings = getSettings();
+      if (siteNameEl) siteNameEl.value = settings.siteName || '';
+      if (siteTaglineEl) siteTaglineEl.value = settings.siteTagline || '';
+      if (siteEmailEl) siteEmailEl.value = settings.siteEmail || '';
+      if (sitePhoneEl) sitePhoneEl.value = settings.sitePhone || '';
+      if (siteWhatsappEl) siteWhatsappEl.value = settings.siteWhatsapp || '';
+      if (siteAddressEl) siteAddressEl.value = settings.siteAddress || '';
+    }
+
+    settingsForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const patch = {
+        siteName: (siteNameEl.value || '').trim(),
+        siteTagline: (siteTaglineEl.value || '').trim(),
+        siteEmail: (siteEmailEl.value || '').trim(),
+        sitePhone: (sitePhoneEl.value || '').trim(),
+        siteWhatsapp: (siteWhatsappEl.value || '').trim(),
+        siteAddress: (siteAddressEl.value || '').trim()
+      };
+      saveSettings(patch);
+      const success = document.getElementById('settingsSuccess');
+      if (success) {
+        success.classList.remove('hidden');
+        setTimeout(() => success.classList.add('hidden'), 3500);
+      }
+      showToast('Website settings saved.', 'success');
+    });
+
+    /* ========================================
+       PACKAGES MANAGEMENT (Right Column)
+       ======================================== */
+    const packagesList = document.getElementById('packagesList');
+    const packageForm = document.getElementById('packageForm');
+    const pkgIdEl = document.getElementById('pkgId');
+    const pkgNameEl = document.getElementById('pkgName');
+    const pkgPriceEl = document.getElementById('pkgPrice');
+    const pkgFeaturesEl = document.getElementById('pkgFeatures');
+    const pkgSaveLabel = document.getElementById('pkgSaveLabel');
+    let editingPkgId = null;
+
+    function formatMoney(amount) {
+      const num = Number(amount || 0);
+      return num.toLocaleString('en-NG');
+    }
+
+    function renderPackages() {
+      const packages = getPackages();
+      if (!packagesList) return;
+
+      if (!packages.length) {
+        packagesList.innerHTML = '<div class="rounded-2xl bg-slate-50 border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500">No packages yet. Add one below.</div>';
+        return;
+      }
+
+      packagesList.innerHTML = packages.map(pkg => {
+        const features = Array.isArray(pkg.features) ? pkg.features : [];
+        const feats = features.map(f => escapeHtml(f)).join('');
+        return `
+          <div class="rounded-2xl border border-slate-200 bg-white p-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-semibold text-deepBlue-900 text-sm">${escapeHtml(pkg.name || 'Untitled')}</span>
+                  ${pkg.featured ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-gold-400/15 text-gold-600 text-[10px] font-bold uppercase tracking-wide">Featured</span>' : ''}
+                </div>
+                <div class="mt-1 text-lg font-display font-bold text-deepBlue-900">${escapeHtml(pkg.currency || '₦')}${formatMoney(pkg.price)}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-pkg-action="edit" data-id="${escapeHtml(pkg.id)}" class="w-8 h-8 inline-flex items-center justify-center rounded-lg bg-white border border-slate-200 hover:border-gold-400 hover:text-deepBlue-900 text-slate-500 transition" title="Edit">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                </button>
+                <button type="button" data-pkg-action="delete" data-id="${escapeHtml(pkg.id)}" class="w-8 h-8 inline-flex items-center justify-center rounded-lg bg-white border border-slate-200 hover:border-red-300 hover:text-red-600 text-slate-500 transition" title="Delete">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                </button>
+              </div>
+            </div>
+            ${feats ? `<ul class="mt-3 space-y-1.5 text-xs text-slate-600">${features.map(f => `<li class="flex gap-2"><span class="text-tealAccent-600 font-bold">✓</span><span>${escapeHtml(f)}</span></li>`).join('')}</ul>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      packagesList.querySelectorAll('button[data-pkg-action]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const action = btn.getAttribute('data-pkg-action');
+          const id = btn.getAttribute('data-id');
+          const all = getPackages();
+          const pkg = all.find(p => String(p.id) === String(id));
+          if (!pkg) return;
+
+          if (action === 'edit') {
+            editingPkgId = pkg.id;
+            pkgIdEl.value = pkg.id;
+            pkgNameEl.value = pkg.name || '';
+            pkgPriceEl.value = pkg.price || '';
+            pkgFeaturesEl.value = (Array.isArray(pkg.features) ? pkg.features : []).join(', ');
+            pkgSaveLabel.textContent = 'Save Package';
+            return;
+          }
+
+          if (action === 'delete') {
+            const ok = confirm('Delete package "' + (pkg.name || '') + '"?');
+            if (!ok) return;
+            savePackages(all.filter(p => String(p.id) !== String(id)));
+            if (editingPkgId === pkg.id) clearPkgForm();
+            renderPackages();
+            showToast('Package deleted.', 'success');
+          }
+        });
+      });
+    }
+
+    function clearPkgForm() {
+      editingPkgId = null;
+      pkgIdEl.value = '';
+      pkgNameEl.value = '';
+      pkgPriceEl.value = '';
+      pkgFeaturesEl.value = '';
+      pkgSaveLabel.textContent = 'Add Package';
+    }
+
+    packageForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = (pkgNameEl.value || '').trim();
+      const price = Number(pkgPriceEl.value || 0);
+      const features = (pkgFeaturesEl.value || '').split(',').map(f => f.trim()).filter(Boolean);
+
+      if (!name) {
+        showToast('Package name is required.', 'error');
+        return;
+      }
+      if (!price || isNaN(price)) {
+        showToast('Please enter a valid price.', 'error');
+        return;
+      }
+
+      const packages = getPackages();
+      const payload = { name, price, currency: '₦', features };
+
+      if (editingPkgId) {
+        const idx = packages.findIndex(p => p.id === editingPkgId);
+        if (idx !== -1) {
+          packages[idx] = { ...packages[idx], ...payload };
+        }
+        showToast('Package updated.', 'success');
+      } else {
+        payload.id = getNextId(packages);
+        payload.featured = false;
+        packages.push(payload);
+        showToast('Package added.', 'success');
+      }
+
+      savePackages(packages);
+      clearPkgForm();
+      renderPackages();
+    });
+
+    document.getElementById('pkgCancelBtn').addEventListener('click', () => clearPkgForm());
+
+    /* ========================================
+       AUTH HANDLERS
+       ======================================== */
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const u = (document.getElementById('username').value || '').trim();
+      const p = document.getElementById('password').value || '';
+
+      setLoginError(false);
+      setFormError('');
+
+      if (u === 'admin' && p === 'admin123') {
+        setSession({ authed: true, name: 'Dr. Usman M. Bello', at: Date.now() });
+        document.getElementById('password').value = '';
+        document.getElementById('username').value = '';
+        initAuthUI();
+        showToast('Welcome back, Admin!', 'success');
+      } else {
+        setLoginError(true, 'Invalid username or password.');
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      clearSession();
+      clearForm();
+      clearPkgForm();
+      const videosTbodyEl = document.getElementById('videosTbody');
+      const videosEmptyEl = document.getElementById('videosEmpty');
+      if (videosTbodyEl) videosTbodyEl.innerHTML = '';
+      if (videosEmptyEl) videosEmptyEl.classList.remove('hidden');
+      initAuthUI();
+      showToast('You have been logged out.', '');
+    });
+
+    /* ========================================
+       IMPORT / EXPORT
+       ======================================== */
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      try {
+        const videos = getVideos();
+        const settings = getSettings();
+        const packages = getPackages();
+        const payload = { videos, settings, packages, exportedAt: new Date().toISOString() };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'drb-admin-export.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Export downloaded.', 'success');
+      } catch (err) {
+        showToast(String(err && err.message ? err.message : err), 'error');
+      }
+    });
+
+    document.getElementById('importBtn').addEventListener('click', () => {
+      document.getElementById('importFile').click();
+    });
+
+    document.getElementById('importFile').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      try {
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          try {
+            const text = evt.target.result;
+            const parsed = JSON.parse(text);
+            let incomingVideos = null;
+
+            if (parsed && Array.isArray(parsed.videos)) incomingVideos = parsed.videos;
+            else if (Array.isArray(parsed)) incomingVideos = parsed;
+
+            if (incomingVideos && Array.isArray(incomingVideos)) {
+              if (!confirm('Import ' + incomingVideos.length + ' videos? (existing IDs will be updated, others created)')) return;
+              const videos = getVideos();
+              for (const v of incomingVideos) {
+                const title = String(v.title || '').trim();
+                const youtube_url = String(v.youtube_url || v.youtubeUrl || '').trim();
+                if (!title || !youtube_url) continue;
+                const payload = {
+                  title,
+                  subtitle: String(v.subtitle || '').trim(),
+                  youtube_url,
+                  duration: String(v.duration || '').trim(),
+                  featured: Boolean(v.featured)
+                };
+                if (v.id) {
+                  const idx = videos.findIndex(x => String(x.id) === String(v.id));
+                  if (idx !== -1) videos[idx] = { ...videos[idx], ...payload };
+                  else { payload.id = getNextId(videos); payload.created_at = new Date().toISOString(); videos.push(payload); }
+                } else {
+                  payload.id = getNextId(videos);
+                  payload.created_at = new Date().toISOString();
+                  videos.push(payload);
+                }
+              }
+              saveVideos(videos);
+              clearForm();
+              loadAndRender();
+            }
+
+            if (parsed && parsed.settings && typeof parsed.settings === 'object') {
+              saveSettings(parsed.settings);
+              loadSettingsForm();
+            }
+
+            if (parsed && Array.isArray(parsed.packages)) {
+              savePackages(parsed.packages);
+              renderPackages();
+            }
+
+            clearForm();
+            loadAndRender();
+            loadSettingsForm();
+            renderPackages();
+            showToast('Import completed successfully.', 'success');
+          } catch (parseErr) {
+            showToast('Import failed: ' + (parseErr && parseErr.message ? parseErr.message : 'Unknown error'), 'error');
+          }
+        };
+        reader.readAsText(file);
+      } catch (err) {
+        showToast('Import failed: ' + (err && err.message ? err.message : 'Unknown error'), 'error');
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    /* ========================================
+       INIT
+       ======================================== */
+    document.getElementById('loginYear').textContent = new Date().getFullYear();
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Prevent the default form submission from navigating (settings + package + login use submit handlers already).
+    initAuthUI();
+    guardSessionVisibility();
+  </script>
+</body>
+</html>
+
